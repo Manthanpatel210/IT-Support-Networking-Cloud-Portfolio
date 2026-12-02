@@ -1,2 +1,40 @@
-# IT-Support-Networking-Cloud-Portfolio
-My IT Support, CompTIA A+, Network+ and Cloud Computing learning portfolio.
+# IT Support, Networking & Cloud Computing Portfolio
+
+A separate learning portfolio documenting my progress in IT Support, CompTIA A+ topics, CompTIA Network+ topics, and Cloud Computing.
+
+> This repository is independent of my AI Infrastructure engineering roadmap.
+
+## Learning areas
+
+| Area | Coverage | Progress |
+|---|---|---|
+| [CompTIA A+](01-CompTIA-A-Plus/README.md) | Hardware, peripherals, power supplies, networks, troubleshooting and helpdesk | Not started |
+| [CompTIA Network+](02-CompTIA-Network-Plus/README.md) | Network fundamentals, network building, security, maintenance and troubleshooting | Not started |
+| [Cloud Computing](03-Cloud-Computing/README.md) | Servers, cloud concepts, networking, storage, security, monitoring, DevOps, containers, Kubernetes and serverless | Not started |
+
+## Repository structure
+
+- `01-CompTIA-A-Plus/` — A+ learning modules and notes
+- `02-CompTIA-Network-Plus/` — Network+ learning modules and notes
+- `03-Cloud-Computing/` — Cloud learning modules and notes
+- `04-Practical-Labs/` — Hands-on exercises, evidence and troubleshooting records
+- `05-Certificates/` — Course completion certificates and professional certification records
+
+## How progress is recorded
+
+For each module, I will add:
+1. Learning notes and key concepts
+2. Technical terminology and useful commands
+3. Practical exercises or lab instructions
+4. Troubleshooting notes and lessons learned
+5. Screenshots or other evidence where appropriate
+
+## Certification accuracy
+
+Course study and course-completion certificates are recorded separately from professional certifications. A professional certification will only be marked as earned after the relevant official exam has been passed.
+
+## Progress
+
+The module lists are a learning plan, not a claim that the modules have already been completed. Status will be updated as study and practical work are completed.
+
+**Started:** 3 December 2026
