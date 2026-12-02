@@ -1,0 +1,262 @@
+# CompTIA A+ — Peripherals and Power Supply
+
+**Course section:** CompTIA A+  
+**Module:** Peripherals and Power Supply  
+**Progress:** Study guide added; learning in progress  
+**Source:** Questions supplied by the learner. These model answers are study guidance, not a claim of exam completion or certification.
+
+---
+
+## Interview questions and model answers
+
+### 1. What is a peripheral device? Give two examples commonly used with a desktop computer.
+
+A peripheral is a device connected to a computer to provide input, output, storage or additional functionality. Common examples include a keyboard (input device) and a printer (output device). Other examples are a mouse, webcam, scanner, external drive, speakers and monitor. Some peripherals connect internally, while many are external USB or network devices.
+
+### 2. What is the primary function of a printer, and what are the two most common types found in offices?
+
+A printer produces a physical copy of digital information, such as documents, labels or images. Two common types are:
+
+- **Inkjet printer:** Sprays tiny droplets of liquid ink onto paper. It is often used for colour documents and photos.
+- **Laser printer:** Uses an electrostatic process, toner powder and heat to fuse text or images onto paper. It is commonly used for high-volume office printing.
+
+The best choice depends on print volume, colour needs, speed and running cost.
+
+### 3. How does a scanner differ from a webcam in terms of function?
+
+A scanner captures a still, detailed image of a physical document, photograph or object and converts it into a digital file. A webcam captures live or moving video, and can also take still pictures. Scanners are designed for document capture and often provide higher optical resolution; webcams are designed for real-time communication and video.
+
+### 4. Name two common connection interfaces used to connect printers to computers.
+
+- **USB:** A direct wired connection between the printer and computer.
+- **Network connection:** Ethernet or Wi-Fi allows multiple computers and devices to access a network printer.
+
+Some printers also support Bluetooth or legacy interfaces, depending on the model.
+
+### 5. What is an SMPS, and what is its role inside a computer system?
+
+An SMPS (Switched-Mode Power Supply) converts incoming AC mains electricity into regulated DC voltages required by computer components. It supplies power to the motherboard, CPU, GPU, drives, fans and other devices through the appropriate connectors. A good-quality PSU also provides protection features such as over-current, over-voltage, short-circuit and over-temperature protection, depending on its design.
+
+### 6. Explain the difference between an SMPS and a UPS.
+
+An **SMPS/PSU** is the computer's internal power supply. It converts mains AC power into the DC voltages used by computer components.
+
+A **UPS (Uninterruptible Power Supply)** is an external battery-backed device placed between the mains supply and equipment. It can provide temporary power during an outage and may also provide surge protection and voltage regulation, depending on the model. A UPS does not replace the PSU; the two perform different jobs.
+
+### 7. How would you identify the main power connector for the motherboard?
+
+The main motherboard power connector is normally the large **24-pin ATX connector** (some older systems use 20-pin or 20+4-pin designs). It is wider than most other PSU connectors and connects to the matching socket on the motherboard, commonly near its edge. Check the motherboard and PSU manuals and match the connector labels and shape. Never force a connector or use a modular PSU cable from a different PSU model unless the manufacturer confirms compatibility; PSU-side modular pinouts are not universally standardised.
+
+### 8. What could happen if you connect a peripheral using the wrong power cable or connector?
+
+The device may fail to operate, receive incorrect voltage or polarity, overheat, or suffer permanent electrical damage. In severe cases, incorrect cabling can damage the PSU, motherboard or connected equipment and create a safety hazard. Check the device's voltage, current, polarity and connector requirements against its official label/manual. Do not force connectors or assume that a plug that physically fits is electrically compatible.
+
+### 9. A user reports that their printer is not printing. What are the first three things you would check?
+
+1. **Power and status:** Confirm the printer is switched on and has no error light or display message.
+2. **Connection:** Check the USB cable or network/Wi-Fi connection, and confirm the computer and printer are on the correct network if network printing is used.
+3. **Paper, ink/toner and queue:** Check for paper jams, loaded paper and adequate ink/toner. On the computer, check whether the correct printer is selected and whether jobs are stuck in the print queue.
+
+Then print a printer self-test/status page if the model supports it to help separate printer hardware problems from computer or driver problems.
+
+### 10. Describe a common webcam issue and how you would troubleshoot it.
+
+A common issue is that the webcam is not detected or another application cannot access it. I would:
+
+1. Check the USB connection, try another known-working port and avoid an unpowered hub during testing.
+2. Check whether the camera has a privacy shutter or hardware disable switch.
+3. Confirm that the operating system detects the camera and that the correct driver is installed.
+4. Check camera privacy permissions and ensure another application is not exclusively using it.
+5. Test with the operating system's camera application or a known-compatible video application.
+6. Consult the manufacturer's support page if the device remains undetected.
+
+### 11. A scanner is not detected after connecting it. Give two possible reasons.
+
+1. **Hardware or connection issue:** A loose/damaged USB cable, faulty port, insufficient power, disconnected power adapter or network connectivity problem.
+2. **Software or compatibility issue:** Missing or incorrect driver, unsupported operating system, disabled device, or missing application/privacy permissions.
+
+Test the cable and port with another device, check the scanner's power/status, then inspect the operating system's device list and install the correct driver/software from the manufacturer.
+
+### 12. If a printer shows “offline” in Windows, what steps would you take?
+
+1. Confirm the printer is powered on and has no paper, toner or hardware error.
+2. Check the USB/network connection and confirm network printers are reachable on the correct network.
+3. In **Settings > Bluetooth & devices > Printers & scanners**, select the printer and open its queue.
+4. Check that Windows has not enabled **Use Printer Offline** or **Pause Printing** in the queue menu.
+5. Clear stuck jobs if appropriate, then restart the printer and the computer's print service if needed.
+6. Confirm the correct printer/port is selected and update or reinstall the manufacturer's driver if the issue continues.
+
+Menu names vary slightly by Windows version. Avoid deleting jobs if the user needs them without first confirming.
+
+### 13. Briefly describe setting up a new USB printer on a Windows PC.
+
+1. Check the printer's supported Windows versions and download the correct driver/software from the manufacturer's official site if Windows does not provide a suitable driver.
+2. Power on the printer and load paper/ink or toner as instructed.
+3. Connect the printer directly to a USB port when the installer requests it, or follow the manufacturer's installation sequence.
+4. Allow Windows to detect and configure the device; complete any driver installation prompts.
+5. Open **Settings > Bluetooth & devices > Printers & scanners** and confirm the printer appears.
+6. Set it as the default printer if required and print a test page.
+7. Confirm the output quality and check for any remaining device errors.
+
+### 14. How would you connect and test a webcam on Linux?
+
+Connect the webcam to a USB port and check detection with commands such as:
+
+- `lsusb` — lists USB devices.
+- `dmesg` — displays recent kernel messages; use appropriate permissions if required.
+- `ls -l /dev/video*` — checks for video device nodes.
+- `v4l2-ctl --list-devices` — lists Video4Linux devices if the `v4l-utils` package is installed.
+
+Then test the camera with a compatible application such as Cheese or another Video4Linux application. Check user permissions, application access and distribution-specific driver support if it does not work. Do not assume every webcam requires a separate proprietary driver; many use standard kernel drivers.
+
+### 15. A USB keyboard is not working after plugging it into a new port. What would you check?
+
+First check that the plug is fully inserted and try a known-working USB port, preferably directly on the computer rather than through a hub. Test the keyboard on another computer and test another keyboard in the original port to isolate the fault. In Windows, inspect **Device Manager** for USB or keyboard errors, then try scanning for hardware changes and installing relevant chipset/USB updates from the computer manufacturer. Also check BIOS/UEFI keyboard support if it fails before Windows starts.
+
+### 16. A printer and laptop are provided, but the printer is not detected. How would you resolve it?
+
+1. Identify the printer model and whether it uses USB, Ethernet or Wi-Fi.
+2. Check printer power, display/error status, cables and network connection.
+3. For USB, try a known-working cable and direct laptop port. For network printing, confirm both devices are on the intended network and check the printer's network status.
+4. Check the operating system version and install the correct driver or supported printing software from the manufacturer.
+5. Add the printer through the OS printer settings and select the correct device/port.
+6. Print a test page and verify normal operation.
+7. If it remains undetected, test the printer with another computer or network to isolate the fault.
+
+### 17. What macOS settings might you need to adjust when installing a new scanner?
+
+Open **System Settings > Printers & Scanners** (the exact label can vary by macOS version) and add the scanner or multifunction printer. Confirm that macOS recognises the device and install manufacturer software only if required and supported. Check app permissions under **Privacy & Security**, particularly permissions relevant to the scanning application and file access. Test scanning using Image Capture or the manufacturer's supported app. For network scanners, confirm network connectivity and that the device supports the macOS version.
+
+### 18. How can you verify whether a newly connected peripheral is recognised in Windows?
+
+Open **Device Manager** and look under the relevant category, such as Cameras, Keyboards, Printers, Universal Serial Bus controllers or Imaging devices. Check for warning symbols or an unknown device. You can also open **Settings > Bluetooth & devices** or the relevant device settings page. For a printer or camera, test it with the appropriate Windows application. Recognition in Device Manager does not always prove every feature works, so perform a functional test too.
+
+### 19. Name a Linux command or tool to check whether a USB device is detected.
+
+Use `lsusb` to list USB devices and identify the connected device by vendor/product information. Other useful tools include `dmesg` to inspect recent kernel detection messages and `journalctl -k` to review kernel logs. For a webcam, check `/dev/video*` and, if installed, use `v4l2-ctl --list-devices`.
+
+### 20. When installing a printer on Linux, what is CUPS and why is it important?
+
+CUPS stands for **Common UNIX Printing System**. It is a printing system used by many Unix-like operating systems, including many Linux distributions. It manages printers, print queues and print jobs, and communicates with printers using supported drivers or printer descriptions and protocols. Administrators can manage printers through desktop settings, command-line tools or the CUPS web interface when enabled. The exact setup depends on the Linux distribution and printer support.
+
+### 21. Explain how to safely remove a USB-connected peripheral from a Windows PC.
+
+For storage devices, close all files and applications using the drive, then use the **Safely Remove Hardware and Eject Media** option in the system tray and wait for confirmation before unplugging. This helps prevent data loss from pending writes. For non-storage devices such as a keyboard or mouse, safe-eject is usually not required, but close any active operation and disconnect carefully. Never pull a cable by the wire; hold the connector.
+
+### 22. If a UPS beeps and the computer shuts down during a power cut, what could be the issue?
+
+Possible causes include an aged or failed UPS battery, a load that exceeds the UPS's rated capacity, or a battery that was not fully charged. The UPS may be warning that it has switched to battery and has little runtime remaining. Check the UPS display/software and alarm pattern, its load rating in watts and VA, battery age and self-test results. Replace the battery only with a manufacturer-approved type or have the unit serviced. Do not open a UPS unless qualified; internal components can retain dangerous voltages.
+
+### 23. Describe how adjusting OS power settings could resolve a peripheral connectivity issue.
+
+A computer may suspend a USB device to save power, and the device or driver may fail to resume correctly. On Windows, testing USB selective suspend or relevant power-management options may help diagnose repeated disconnects. In Device Manager, some USB hubs expose a power-management option allowing the computer to turn off the device to save power. Change settings carefully, test one change at a time, and restore defaults if there is no improvement. Also check chipset and device-driver updates. Disabling power saving globally can increase energy use and is not always the best permanent fix.
+
+### 24. How would you use ChatGPT to troubleshoot a non-working scanner, and verify its suggestions?
+
+I would provide the scanner model, operating system/version, connection type, exact error message and troubleshooting already attempted. I would ask for a safe step-by-step checklist, starting with power, cable/network connection, OS detection, driver and application checks. I would test one change at a time and record the result. I would verify model-specific instructions against the scanner manufacturer's manual and official support page, and confirm that any driver is from a trusted official source. AI suggestions can be inaccurate or outdated, so I would not treat them as authoritative.
+
+### 25. A user wants one printer to work with Windows and macOS. What compatibility factors should you check?
+
+Check that the printer model supports the relevant Windows and macOS versions and that official drivers or supported built-in printing protocols are available. Confirm the connection options (USB, Ethernet or Wi-Fi), network security requirements, and whether both computers can access the printer. Consider supported print languages/protocols, scanning software compatibility for multifunction devices, and vendor support lifecycle. A printer that supports standard network printing may work on both systems without identical vendor software, but confirm the exact model's specifications.
+
+### 26. A webcam works on Windows but not Linux. What troubleshooting steps would you take?
+
+1. Identify the exact webcam model and check Linux compatibility and known support information.
+2. Connect it directly and run `lsusb` to see whether the USB device is detected.
+3. Review `dmesg` or `journalctl -k` for driver or USB errors.
+4. Check whether a video device such as `/dev/video0` exists and inspect it with `v4l2-ctl --list-devices` if available.
+5. Check that the application has camera permission and the user has the required device access.
+6. Update the distribution and supported kernel/firmware packages, and test with another compatible camera application.
+7. Consult the distribution and manufacturer's documentation before installing third-party drivers.
+
+A device working on Windows does not guarantee the manufacturer provides a Linux driver; Linux may instead use a standard class driver.
+
+### 27. Explain the process of installing an OS and ensuring connected peripherals work afterwards.
+
+First check the computer's hardware requirements and confirm that peripherals are supported by the intended OS version. Back up important data and prepare trusted installation media. Install the OS using the manufacturer's or distribution's documented process. After installation, apply OS updates and install appropriate chipset, graphics, network and peripheral drivers from official sources. Connect devices and verify detection in the OS settings or device manager. Configure printers, scanners, cameras, audio devices and other peripherals, then run a functional test for each. Record any unsupported devices and investigate model-specific alternatives.
+
+### 28. How can an AI assistant help identify unknown power connectors, and why confirm before use?
+
+An AI assistant can help interpret a clear photograph or description and suggest a connector type, such as ATX motherboard power, CPU EPS, PCIe GPU power or SATA power. However, similar-looking connectors can have different pinouts and electrical purposes. Image recognition may misread the connector, cable label or orientation. Confirm the cable's exact part number and pinout using the PSU and device manufacturers' official documentation before connecting it. Never rely only on physical fit or an AI guess, particularly with modular PSU cables.
+
+### 29. Compare adding a printer in Windows versus Linux.
+
+**Windows:** Users commonly add printers through Settings or Control Panel. Windows may detect the printer automatically, use a built-in driver, or prompt for a manufacturer driver. Device Manager and the print queue help with troubleshooting.
+
+**Linux:** Users commonly add printers through the desktop's printer settings, CUPS tools or distribution-specific utilities. CUPS manages queues and printing, while support may use driverless IPP printing, vendor packages or supported printer drivers. The exact process varies by distribution and printer model.
+
+In both systems, confirm connectivity, install only trusted supported software, select the correct printer and print a test page.
+
+### 30. Describe how to connect and test a USB webcam on Windows and macOS. What differences might you encounter?
+
+**Windows:** Connect the webcam, allow device detection, check it in Device Manager under Cameras, review camera privacy permissions in Settings, then test it with the Camera app or a video application.
+
+**macOS:** Connect the webcam, open a supported camera application such as FaceTime or Photo Booth, and grant camera access under **System Settings > Privacy & Security > Camera** when prompted. Check manufacturer software only if needed and supported.
+
+Both systems may detect standard USB webcams automatically. Differences can include driver availability, privacy settings, application permissions and vendor utility support. If the camera fails, test another port/cable and check the manufacturer's OS compatibility information.
+
+### 31. A user has frequent power surges and peripherals keep restarting. How would you advise them?
+
+Recommend having the electrical supply checked by a qualified electrician if surges or outages are frequent. Use a reputable surge protector with an appropriate rating, or a properly sized UPS for equipment that needs temporary backup power. A UPS with suitable surge protection can help maintain power during short outages, but it must be sized for the total load and required runtime. Connect equipment according to the UPS manufacturer's instructions and do not overload it. Replace damaged or unreliable power strips and avoid daisy-chaining surge protectors.
+
+### 32. What is the impact of using an underpowered SMPS in a system with many peripherals?
+
+An underpowered or poor-quality PSU may be unable to provide stable power when the CPU, GPU, drives, fans and USB-powered devices draw current simultaneously. Symptoms can include random shutdowns, restarts, instability, failed startup or devices disconnecting under load. Inadequate or poor-quality power delivery can also stress components. Calculate system requirements using realistic peak loads, allow suitable headroom and choose a reputable PSU with the correct connectors and protections. Do not assume a higher wattage label alone guarantees quality.
+
+### 33. Why are device drivers important for peripherals across different operating systems?
+
+A device driver is software that allows an operating system to communicate with and control a hardware device. It translates OS requests into operations the hardware understands and exposes supported features to applications. Different operating systems use different driver models and interfaces, so a driver for Windows may not work on Linux or macOS. The OS may include a built-in class driver, or the manufacturer may provide a separate supported driver. Use drivers from trusted official sources and check OS/version compatibility.
+
+### 34. How could a faulty power supply cause peripheral issues, and how would you distinguish a peripheral fault from a PSU fault?
+
+A failing PSU or unstable power delivery can cause multiple devices to disconnect, reset or behave unpredictably, especially when system load increases. To investigate, check whether several unrelated devices are affected at the same time and whether the issue occurs under load. Inspect power connections and review system logs for relevant errors. Test the peripheral on another known-good compatible computer or power source, and test the computer with known-good compatible peripherals. A qualified technician can test the PSU with appropriate equipment or substitute a known-good, correctly rated PSU. Do not open the PSU; it can contain hazardous voltages even when unplugged.
+
+### 35. A printer works on Windows but not Linux, and its power supply is confirmed working. What would you investigate next?
+
+Focus on Linux support and configuration:
+
+1. Confirm the exact printer model and check Linux/distribution compatibility.
+2. Check whether the printer is detected over USB or network.
+3. Review CUPS service status and the printer queue.
+4. Check whether driverless IPP printing is supported or whether a vendor driver/package is required.
+5. Verify the correct connection URI, network address, permissions and firewall/network settings.
+6. Review system and CUPS logs for errors.
+7. Install supported software only from trusted distribution repositories or the printer manufacturer's official site, then print a test page.
+
+Working on Windows proves the printer can function, but does not guarantee the same driver or protocol is configured on Linux.
+
+### 36. During a new OS installation, some peripherals are not detected. What steps would you take?
+
+1. Identify each missing device by model and connection type.
+2. Check physical power, cables, ports, hubs and network connectivity.
+3. Confirm the device is supported by the installed OS version and hardware architecture.
+4. Install OS updates and the correct chipset, USB, network and device drivers from official sources.
+5. Check Device Manager on Windows or relevant device listings and kernel logs on Linux; use System Information and device settings on macOS.
+6. Check BIOS/UEFI settings if a built-in controller or port is disabled.
+7. Test devices individually, using known-good cables/ports and another computer where possible.
+8. Configure application permissions and device settings, then perform a functional test.
+9. Document devices that remain unsupported and consult the manufacturer or OS vendor for supported alternatives.
+
+---
+
+## Practical knowledge checks
+
+Practise these tasks on your own computer or in a safe lab:
+
+- Identify USB, Ethernet, Wi-Fi and common display/peripheral connections.
+- Locate the PSU's 24-pin ATX, CPU EPS, PCIe GPU and SATA power connectors using a labelled diagram and the PSU manual.
+- In Windows, inspect a connected device in Device Manager and add a test printer if one is available.
+- On Linux, practise `lsusb`, `dmesg` and checking `/dev/video*` for a webcam.
+- On macOS, locate Printers & Scanners and camera/privacy permissions.
+- Explain the difference between a PSU, UPS and surge protector.
+- Write a safe troubleshooting sequence for a printer, scanner and webcam that is not detected.
+
+## Safety and accuracy notes
+
+- Never force a power connector. Confirm voltage, current, polarity and pinout using official documentation.
+- Modular PSU cables are not universally interchangeable, even when they appear to fit.
+- Do not open a PSU or UPS; hazardous voltages may remain inside.
+- Disconnect mains power before working inside a desktop computer.
+- Use trusted official sources for drivers and firmware.
+- AI tools can assist with troubleshooting but must not replace manufacturer documentation or safe testing.
+- This guide records study material only. It does not claim that the learner has completed the module, performed every practical task, passed a CompTIA exam or earned a certification.
