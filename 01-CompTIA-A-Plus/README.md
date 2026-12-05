@@ -8,7 +8,7 @@ This section records study and practical work for the A+ hardware and support to
 |---:|---|---|---|
 | 1 | Hardware and Components Basics — understanding hardware and its components | [29 interview questions with model answers](01-Hardware-and-Components-Basics.md) | Study guide added; learning in progress |
 | 2 | A+ — Peripherals and Power Supply | [36 interview questions with model answers](02-Peripherals-and-Power-Supply.md) | Study guide added; learning in progress |
-| 3 | A+ — Understanding and Maintenance of Networks | To be added | Not started |
+| 3 | A+ — Understanding and Maintenance of Networks | [22 interview questions with model answers](03-Understanding-and-Maintenance-of-Networks.md) | Study guide added; learning in progress |
 | 4 | A+ — Troubleshooting and Helpdesk | To be added | Not started |
 
 ## For each module
