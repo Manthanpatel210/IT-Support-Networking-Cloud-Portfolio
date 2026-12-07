@@ -1,22 +1,27 @@
 # Windows Operating System
 
-This folder is reserved for Windows operating-system study notes, configuration exercises, troubleshooting guides, and practical lab evidence within the CompTIA A+ learning portfolio.
+This is the fifth study area in the CompTIA A+ portfolio, listed after **Troubleshooting and Helpdesk**.
 
-## Planned topics
+## Study guide
 
-- Windows editions, installation, and configuration
-- Desktop, Start menu, Settings, and Control Panel
-- User accounts, groups, and permissions
-- Device Manager and driver troubleshooting
-- Task Manager, Resource Monitor, and Event Viewer
+- [Windows Operating System — 25 interview questions with model answers](01-Windows-Operating-System-Fundamentals-and-Troubleshooting.md)
+
+## Topics covered
+
+- Windows fundamentals and editions
+- Local, Microsoft, and organizational accounts
+- Device Manager and drivers
+- Task Manager and Event Viewer
 - Disk Management, partitions, and file systems
-- Windows Update and recovery options
-- System Restore, backup, and troubleshooting
-- Command-line tools such as Command Prompt and PowerShell
-- Common Windows support scenarios and helpdesk procedures
+- Windows Update, Safe Mode, and System Restore
+- User permissions, UAC, and BitLocker
+- Network and printer troubleshooting
+- Command Prompt and PowerShell
+- Startup recovery and responsible AI-assisted support
+- Practical lab ideas and safety reminders
 
 ## Learning status
 
-**Folder created; content not yet added.**
+**Study guide added; learning in progress.**
 
-This is a planned study area, not a claim of completed training or certification. Practical work and progress will be recorded only when performed and confirmed.
+Practical labs should only be marked complete after they have actually been performed and their results documented. Adding study material does not imply module completion or achievement of a CompTIA certification.
