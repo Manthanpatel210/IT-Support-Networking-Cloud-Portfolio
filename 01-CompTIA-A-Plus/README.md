@@ -10,6 +10,7 @@ This section records study and practical work for the A+ hardware and support to
 | 2 | A+ — Peripherals and Power Supply | [36 interview questions with model answers](02-Peripherals-and-Power-Supply.md) | Study guide added; learning in progress |
 | 3 | A+ — Understanding and Maintenance of Networks | [22 interview questions with model answers](03-Understanding-and-Maintenance-of-Networks.md) | Study guide added; learning in progress |
 | 4 | A+ — Troubleshooting and Helpdesk | [25 interview questions with model answers](04-Troubleshooting-and-Helpdesk.md) | Study guide added; learning in progress |
+| 5 | Windows Operating System | [Windows study folder](05-Windows-Operating-System/README.md) | Folder created; content not yet added |
 
 ## For each module
 
