@@ -86,6 +86,10 @@ Check printer power, paper/toner, error indicators, and connection. Confirm the 
 ## 25. How would you use an AI assistant to troubleshoot a Windows issue safely?
 An AI assistant can explain error messages, suggest diagnostic steps, and help interpret non-sensitive log excerpts. Provide relevant Windows version, device model, exact error text, and steps already tried, but remove passwords, recovery keys, personal information, and confidential company data. Verify advice against Microsoft documentation and organizational procedures. Understand commands before running them, back up data, and obtain approval for risky changes. AI suggestions are hypotheses, not proof.
 
+## Visual study aid
+
+![Windows support tools and their uses](images/windows-support-tools.svg)
+
 ---
 
 ## Practical lab ideas
