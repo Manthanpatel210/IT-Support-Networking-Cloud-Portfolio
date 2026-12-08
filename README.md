@@ -44,10 +44,18 @@ The module lists are a learning plan, not a claim that the modules have already 
 
 Original SVG diagrams are embedded in the relevant A+, Network+ and Cloud Computing study sections to explain hardware, peripherals, troubleshooting, Windows tools, network models and cloud architecture. These visuals support learning and do not indicate module completion.
 
-## Monthly achievement badges
+## Monthly evidence and achievements
 
-This portfolio has its own monthly review and achievement record, separate from the AI Infrastructure roadmap and professional portfolio.
+This repository is one of three separate evidence streams. Its monthly review covers only IT Support, Networking and Cloud work recorded here.
 
-[![December 2026 — Technical Learning Documenter](ACHIEVEMENTS/december-2026.svg)](ACHIEVEMENTS/README.md)
+- Learning modules are labelled **planned**, **in progress** or **completed**.
+- Practical labs include steps, observations, troubleshooting and validation evidence.
+- A technical issue is counted as resolved only when the fix has been tested.
+- Easy / Medium / Hard classifications use the rubric in [ACHIEVEMENTS](ACHIEVEMENTS/README.md); these are engineering-complexity labels, not LeetCode ratings.
+- A monthly badge is added only when the evidence meets the review standard. No badge or certification is assumed in advance.
 
-[View the evidence and monthly badge criteria](ACHIEVEMENTS/README.md). This is an interim December progress award, not a CompTIA certification or a claim that the study modules are complete.
+[View monthly evidence and review criteria](ACHIEVEMENTS/README.md) · [GitHub profile](https://github.com/Manthanpatel210)
+
+---
+
+*This is a learning and practical-work portfolio. Course study is not the same as earning a professional certification or having professional IT experience.*
