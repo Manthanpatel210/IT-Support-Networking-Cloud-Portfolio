@@ -5,6 +5,10 @@
 **Progress:** Learning / review questions documented  
 **Source:** Questions supplied by the learner. The answers below are study guidance, not a claim of exam completion or certification.
 
+## Visual study aid
+
+![Desktop PC hardware map](images/pc-hardware-map.svg)
+
 ---
 
 ## Interview questions and model answers
