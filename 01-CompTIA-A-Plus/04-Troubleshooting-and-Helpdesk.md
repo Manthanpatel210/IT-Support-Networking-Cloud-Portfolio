@@ -5,6 +5,10 @@
 
 This guide covers safe hardware diagnosis, power and boot troubleshooting, POST/BIOS behaviour, storage and memory faults, helpdesk communication, documentation, and responsible use of AI-assisted troubleshooting.
 
+## Visual study aid
+
+![Safe IT troubleshooting workflow](images/troubleshooting-flow.svg)
+
 ---
 
 ## 1. What is the purpose of a multimeter when troubleshooting a computer hardware issue?
