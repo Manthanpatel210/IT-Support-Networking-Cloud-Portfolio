@@ -5,6 +5,10 @@
 **Progress:** Study guide added; learning in progress  
 **Source:** Questions supplied by the learner. These model answers are study guidance, not a claim of exam completion or certification.
 
+## Visual study aid
+
+![Small office star topology](images/star-topology.svg)
+
 ---
 
 ## Interview questions and model answers
