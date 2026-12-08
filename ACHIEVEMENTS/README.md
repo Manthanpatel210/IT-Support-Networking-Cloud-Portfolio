@@ -1,44 +1,33 @@
-# Monthly Engineering Evidence & Achievements
+# Monthly Evidence & Achievements — IT Support, Networking and Cloud
 
-This folder records monthly progress for this repository only. It contributes to the central [GitHub profile dashboard](https://github.com/Manthanpatel210), but evidence and achievements remain separated by track.
+This archive records work from this repository only. It contributes to the central [GitHub profile dashboard](https://github.com/Manthanpatel210), while remaining separate from the AI Infrastructure roadmap and professional project portfolio.
 
-## Review principles
+## What the monthly review measures
 
-- Record only work completed during the month and supported by repository evidence.
-- Distinguish planned, in-progress and completed work.
-- Count a technical problem as resolved only after the proposed fix has been tested.
-- Link each monthly summary to the relevant notes, lab, assessment or project.
-- Do not award a badge automatically. A month may have no badge if the evidence does not meet the standard.
-- Badges are personal progress recognitions, not professional certifications or proof of employment.
+- **Learning progress:** modules genuinely studied and completed, with notes updated.
+- **Practical work:** labs performed, configurations tested and screenshots or command output where useful.
+- **Troubleshooting:** distinct technical issues diagnosed, fixed and validated.
+- **Documentation:** reproducible steps, explanations, lessons and links to evidence.
+- **Consistency:** completed learning sessions compared with the plan.
 
-## Problem difficulty rubric
+## Technical difficulty rubric
 
-Use these labels for documented technical issues in this repository:
+- **Easy:** a single-device or straightforward support task with a clear, validated fix.
+- **Medium:** multiple diagnostic steps or interaction between operating system, network, account or peripheral components.
+- **Hard:** ambiguous or multi-layer incident requiring root-cause analysis across several components and a validated resolution.
 
-- **Easy:** a bounded task with a clear diagnosis and a straightforward, validated fix.
-- **Medium:** multiple diagnostic steps, interacting components or comparison of plausible causes.
-- **Hard:** a multi-layer or ambiguous issue requiring deeper root-cause analysis and a carefully validated resolution.
+These labels describe IT support task complexity; they are not LeetCode ratings or percentiles.
 
-These labels describe engineering complexity. They are not LeetCode ratings or platform percentiles.
+## Monthly record
 
-## Coding-problem statistics
-
-Coding problems are tracked separately from IT support, roadmap labs and project troubleshooting. The profile's Easy / Medium / Hard percentages mean:
-
-- Easy percentage = Easy solved ÷ total coding problems solved × 100
-- Medium percentage = Medium solved ÷ total coding problems solved × 100
-- Hard percentage = Hard solved ÷ total coding problems solved × 100
-
-The three percentages should total approximately 100% (allowing for rounding). Counts are published only when backed by a verifiable coding-platform profile or a maintained problem log. No “beats” percentile is used.
-
-## Monthly review record
-
-| Month | Work completed | Validated problems | Evidence links | Badge |
+| Month | Modules / labs completed | Issues validated | Evidence | Badge |
 |---|---|---:|---|---|
-| December 2026 | Pending month-end review | Not yet reported | To be added after review | Not awarded |
+| December 2026 | Pending month-end review | Not yet reported | To be linked after review | Not awarded |
 
-## Badge archive
+## Coding problem statistics
 
-A unique monthly badge may be added after the month-end review when the work meets the standard. The design and recognition should reflect the actual evidence from that month. The collection starts at **0 earned** under the redesigned system.
+If coding exercises are separately recorded, the profile percentages mean Easy, Medium and Hard solved counts divided by total coding problems solved. IT support tickets and labs are never included in those counts. No platform “beats” score is used.
+
+A distinct monthly badge may be added only after review and only when supported by evidence. Badges are progress recognition, not CompTIA certifications or proof of employment. Collection under the redesigned system: **0 earned**.
 
 [Back to GitHub profile](https://github.com/Manthanpatel210)
