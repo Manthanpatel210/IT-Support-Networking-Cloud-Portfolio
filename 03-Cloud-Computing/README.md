@@ -26,3 +26,20 @@ This section records the cloud computing course modules shared for this learning
 - Monitoring and compliance examples
 - Automation, container and serverless labs
 - Troubleshooting notes and lessons learned
+
+## Visual learning aids
+
+These diagrams introduce key cloud concepts. The modules remain marked **Not started** until study and practical work are completed.
+
+### Cloud service models
+
+![IaaS, PaaS and SaaS responsibilities](images/cloud-service-models.svg)
+
+### Basic cloud network architecture
+
+![Simplified cloud network architecture](images/basic-cloud-network.svg)
+
+### Security and operations
+
+![Cloud security and operations feedback loop](images/cloud-operations.svg)
+
