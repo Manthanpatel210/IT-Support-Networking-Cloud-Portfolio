@@ -6,6 +6,12 @@
 
 These answers are written for beginner-to-intermediate study and interview preparation. Configuration examples are illustrative; syntax varies by operating system, device vendor and software version. Practise in a simulator or approved lab before changing a production network.
 
+## Visual study aids
+
+![Seven layers of the OSI model](images/osi-model.svg)
+
+![Example small office star topology](images/star-topology.svg)
+
 ---
 
 ## 1. What is computer networking, and why is it important in modern organizations?
