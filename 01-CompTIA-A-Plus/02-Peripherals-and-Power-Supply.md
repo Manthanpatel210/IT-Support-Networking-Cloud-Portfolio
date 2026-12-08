@@ -5,6 +5,12 @@
 **Progress:** Study guide added; learning in progress  
 **Source:** Questions supplied by the learner. These model answers are study guidance, not a claim of exam completion or certification.
 
+## Visual study aid
+
+![Common computer peripheral types and connections](images/peripheral-types.svg)
+
+![How UPS and PSU power paths differ](images/power-path.svg)
+
 ---
 
 ## Interview questions and model answers
