@@ -43,3 +43,11 @@ The module lists are a learning plan, not a claim that the modules have already 
 ## Educational diagrams
 
 Original SVG diagrams are embedded in the relevant A+, Network+ and Cloud Computing study sections to explain hardware, peripherals, troubleshooting, Windows tools, network models and cloud architecture. These visuals support learning and do not indicate module completion.
+
+## Monthly achievement badges
+
+This portfolio has its own monthly review and achievement record, separate from the AI Infrastructure roadmap and professional portfolio.
+
+[![December 2026 — Technical Learning Documenter](ACHIEVEMENTS/december-2026.svg)](ACHIEVEMENTS/README.md)
+
+[View the evidence and monthly badge criteria](ACHIEVEMENTS/README.md). This is an interim December progress award, not a CompTIA certification or a claim that the study modules are complete.
