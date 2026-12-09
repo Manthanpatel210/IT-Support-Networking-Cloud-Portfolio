@@ -11,7 +11,10 @@
 | CPU | AMD Ryzen 5 7535HS with Radeon Graphics |
 | CPU cores | 6 physical cores |
 | Logical processors | 12 |
-| Memory | 7.21 GB total physical memory reported by Windows |
+| Memory reported to Windows | 7.21 GB total physical memory reported by `Win32_ComputerSystem` |
+| Installed memory module | Samsung M425R1GB4BB0-CQKOL |
+| Installed memory module capacity | 8 GB |
+| Memory module speed reported | 4800 (as returned by `Win32_PhysicalMemory.Speed`) |
 | Storage drive | WD PC SN810 SDCPNRY-512G-1006 |
 | Storage type | SSD |
 | Storage capacity | 476.94 GB reported by Windows storage inventory |
@@ -22,11 +25,13 @@
 
 ## Notes and limitations
 
-- The memory value is the amount Windows reported as total physical memory. It is not being treated as the exact installed DIMM capacity; confirm the installed module size and memory type before documenting those details.
+- `Win32_PhysicalMemory` reports one Samsung memory module, part number `M425R1GB4BB0-CQKOL`, with an 8 GB capacity and speed value of 4800. The separate `Win32_ComputerSystem` query reports 7.21 GB total physical memory available to Windows. These values are recorded separately because installed capacity and memory available to the OS are not identical.
+- The memory type (for example, DDR5) has not yet been independently verified from the module or HP specifications. The reported `Speed` value is recorded as 4800; Windows reports this field in MHz.
 - The storage capacity is the value returned by `Get-PhysicalDisk`. Advertised drive capacity and Windows-reported usable capacity can differ.
 - The graphics inventory lists both AMD Radeon(TM) Graphics and NVIDIA GeForce RTX 2050. The AMD entry is the integrated graphics adapter and the NVIDIA entry is the discrete graphics adapter.
-- The motherboard identifier is recorded exactly as reported by Windows. A full retail motherboard model or board revision was not returned.
+- The motherboard manufacturer is HP and the board product identifier is 8C30. The computer-system query returned manufacturer HP, but the user-provided output did not include a system model value. The exact laptop model is still unconfirmed.
 - Power supply / AC adapter make, model and wattage were not included in the collected report and must be checked from the physical label or manufacturer documentation.
+- Memory module replaceability is not confirmed; check the exact HP service manual before recording yes/no.
 - User-replaceability has not been assumed. Verify each component against the exact laptop/PC service manual before marking it replaceable.
 
 ## Evidence
