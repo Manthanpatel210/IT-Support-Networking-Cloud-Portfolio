@@ -8,13 +8,13 @@ A separate learning portfolio documenting my progress in IT Support, CompTIA A+ 
 
 | Area | Coverage | Progress |
 |---|---|---|
-| [CompTIA A+](01-CompTIA-A-Plus/README.md) | Hardware, peripherals, power supplies, networks, troubleshooting and helpdesk | Study guides added; learning in progress |
+| [CompTIA A+](01-CompTIA-A-Plus/README.md) | Hardware, peripherals, power supplies, networks, troubleshooting and helpdesk | Study guides added; learning in progress. Includes a practical Day 1 hardware passport assignment. |
 | [CompTIA Network+](02-CompTIA-Network-Plus/README.md) | Network fundamentals, network building, security, maintenance and troubleshooting | Study guide added; learning in progress |
 | [Cloud Computing](03-Cloud-Computing/README.md) | Servers, cloud concepts, networking, storage, security, monitoring, DevOps, containers, Kubernetes and serverless | Not started |
 
 ## Repository structure
 
-- `01-CompTIA-A-Plus/` — A+ learning modules and notes
+- `01-CompTIA-A-Plus/` — A+ learning modules, notes and practical assignments
 - `02-CompTIA-Network-Plus/` — Network+ learning modules and notes
 - `03-Cloud-Computing/` — Cloud learning modules and notes
 - `04-Practical-Labs/` — Hands-on exercises, evidence and troubleshooting records
@@ -38,7 +38,6 @@ Course study and course-completion certificates are recorded separately from pro
 The module lists are a learning plan, not a claim that the modules have already been completed. Status will be updated as study and practical work are completed.
 
 **Started:** 3 December 2026
-
 
 ## Educational diagrams
 
