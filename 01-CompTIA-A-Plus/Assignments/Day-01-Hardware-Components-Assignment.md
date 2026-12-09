@@ -232,7 +232,7 @@ For replaceability, check the computer manufacturer's support/service documentat
 
 ## Progress update — 2026-12-09
 
-The user supplied a Windows 11 hardware report. The collected values are recorded in [`pc_hardware_passport/day1_specs.txt`](pc_hardware_passport/day1_specs.txt). Confirmed values: AMD Ryzen 5 7535HS (6 cores / 12 logical processors), 7.21 GB reported by `Win32_ComputerSystem`, WD PC SN810 SDCPNRY-512G-1006 SSD (476.94 GB reported), AMD Radeon(TM) Graphics, NVIDIA GeForce RTX 2050, and HP motherboard product 8C30. The 7.21 GB figure is recorded exactly as reported; installed memory module details still need verification. Power adapter details, replaceability, diagram and idle/load evidence are not yet complete.
+The user supplied a Windows 11 hardware report and follow-up memory/module information. The collected values are recorded in [`pc_hardware_passport/day1_specs.txt`](pc_hardware_passport/day1_specs.txt). Confirmed values: AMD Ryzen 5 7535HS (6 cores / 12 logical processors), one Samsung M425R1GB4BB0-CQKOL memory module (8 GB; speed field reports 4800), 7.21 GB total physical memory reported by `Win32_ComputerSystem`, WD PC SN810 SDCPNRY-512G-1006 SSD (476.94 GB reported), AMD Radeon(TM) Graphics, NVIDIA GeForce RTX 2050, and HP motherboard product identifier 8C30. The computer-system manufacturer is HP; exact laptop model was not included in the supplied output. RAM type, laptop model, power adapter details, replaceability, diagram and idle/load evidence are not yet verified or complete.
 
 ## Final submission checklist
 
