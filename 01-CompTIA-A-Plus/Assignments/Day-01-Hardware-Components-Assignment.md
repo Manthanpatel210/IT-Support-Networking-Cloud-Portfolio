@@ -1,7 +1,7 @@
 # Day 1 Assignment — Hardware Components Passport
 
 **CompTIA A+ section:** Hardware and Components Basics  
-**Assignment status:** Not started  
+**Assignment status:** In progress — Task 1 hardware details collected; remaining evidence is pending  
 **Purpose:** Identify the actual hardware in your own computer, explain how its components work together, and collect evidence from your own system.
 
 > Complete this assignment using your own PC or laptop. Do not invent specifications or copy another person's results. Record the exact model names reported by your operating system or printed on the manufacturer's label. This assignment is a learning task; adding it to the portfolio does not mean it has been completed.
@@ -230,6 +230,10 @@ For replaceability, check the computer manufacturer's support/service documentat
 
 ---
 
+## Progress update — 2026-12-09
+
+The user supplied a Windows 11 hardware report. The collected values are recorded in [`pc_hardware_passport/day1_specs.txt`](pc_hardware_passport/day1_specs.txt). Confirmed values: AMD Ryzen 5 7535HS (6 cores / 12 logical processors), 7.21 GB reported by `Win32_ComputerSystem`, WD PC SN810 SDCPNRY-512G-1006 SSD (476.94 GB reported), AMD Radeon(TM) Graphics, NVIDIA GeForce RTX 2050, and HP motherboard product 8C30. The 7.21 GB figure is recorded exactly as reported; installed memory module details still need verification. Power adapter details, replaceability, diagram and idle/load evidence are not yet complete.
+
 ## Final submission checklist
 
 - [ ] Created the `pc_hardware_passport` folder.
@@ -250,9 +254,9 @@ For replaceability, check the computer manufacturer's support/service documentat
 
 ## Completion record
 
-**Status:** Not started  
+**Status:** In progress — Task 1 collected; Tasks 2–4 and additional verification pending  
 **Date completed:** _Add only after completing the work._  
-**Validation notes:** _Record actual issues, limitations and what you learned._  
+**Validation notes:** Windows 11 hardware details supplied by the user and recorded. Installed RAM module details, adapter rating, replaceability and performance evidence remain unverified.  
 **Evidence review:** _Mark complete only after checking all four tasks._
 
 This assignment is complete only when the required evidence has been created and reviewed. The assignment being listed in this repository is not evidence that it has already been performed.
