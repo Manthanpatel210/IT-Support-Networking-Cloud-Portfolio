@@ -22,6 +22,8 @@
 | Dedicated graphics | NVIDIA GeForce RTX 2050 |
 | Laptop manufacturer | HP |
 | Laptop model family | Victus by HP Gaming Laptop 15-fb1xxx |
+| HP product number | 8L083PA#ACJ |
+| HP product model | Victus Gaming Laptop 15-fb1001AX |
 | Motherboard manufacturer | HP |
 | Motherboard product identifier | 8C30 |
 
@@ -32,15 +34,17 @@
 - The storage capacity is the value returned by `Get-PhysicalDisk`. Advertised drive capacity and Windows-reported usable capacity can differ.
 - The graphics inventory lists both AMD Radeon(TM) Graphics and NVIDIA GeForce RTX 2050. The AMD entry is the integrated graphics adapter and the NVIDIA entry is the discrete graphics adapter.
 - The motherboard manufacturer is HP and the board product identifier is 8C30.
-- Windows reports the computer model as `Victus by HP Gaming Laptop 15-fb1xxx`. This is a model family identifier, not the complete product/SKU number.
+- Windows reports the computer model as `Victus by HP Gaming Laptop 15-fb1xxx`. The user supplied HP product number `8L083PA#ACJ`; HP's support portal identifies base product `8L083PA` as `Victus Gaming Laptop 15-fb1001AX`.
+- The HP product number was supplied by the user from the HP System Information screen. The serial number was not requested or recorded.
 - Power supply / AC adapter make, model and wattage were not included in the collected report and must be checked from the physical label or manufacturer documentation.
 - Memory module replaceability is not confirmed; check the exact HP service manual before recording yes/no.
 - User-replaceability has not been assumed. HP's public search results identify the 15-fb1xxx family, but a family-level identifier does not confirm every part's replacement status. Verify using the exact product number and the matching service documentation before marking any component replaceable.
 
-## Manufacturer reference
+## Manufacturer and compatibility references
 
-- HP support page for the Victus 15-fb1xxx family: https://support.hp.com/emea_middle_east-en/drivers/victus-by-hp-15.6-inch-gaming-laptop-15-fb1000/model/2101704034?sku=9T020U8
-- HP's support documentation uses the `15-fb1xxx` family designation. The exact product number for this user's laptop has not yet been collected.
+- HP product-specific support page: https://support.hp.com/in-en/drivers/victus-by-hp-15.6-inch-gaming-laptop-15-fb1000/model/2101704034?sku=8L083PA — identifies the product as `Victus Gaming Laptop 15-fb1001AX (8L083PA)`.
+- Kingston's Victus 15-fb1xxx memory configurator lists system part number `8L083PA`, Ryzen 5 7535HS, two memory sockets, removable DDR5 memory options and a maximum of 32 GB. This is third-party compatibility guidance, not HP service documentation: https://www.kingston.com/en/memory/search/model/108522/hp-hpe-victus-laptop-15-fb1xxx-ddr5
+- Do not use the third-party configurator alone as proof of official HP replacement procedures or to mark every component user-replaceable.
 
 ## Evidence
 
