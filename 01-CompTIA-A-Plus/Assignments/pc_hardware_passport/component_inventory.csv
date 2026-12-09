@@ -1,0 +1,7 @@
+component,make_model,key_spec,user_replaceable
+Motherboard,HP 8C30,Manufacturer HP; product identifier 8C30,Not verified - check exact system service manual
+CPU,AMD Ryzen 5 7535HS,6 cores; 12 logical processors,Not verified - check exact system service manual
+RAM,Not fully identified,7.21 GB total physical memory reported by Windows; module type/capacity not confirmed,Not verified - check exact system service manual
+Storage,WD PC SN810 SDCPNRY-512G-1006,SSD; 476.94 GB reported,Not verified - check exact system service manual
+GPU,"AMD Radeon(TM) Graphics; NVIDIA GeForce RTX 2050",Integrated AMD graphics plus NVIDIA discrete graphics,Not verified - check exact system service manual
+Power source,Not recorded,Power adapter/PSU make model and wattage not collected,Not recorded
