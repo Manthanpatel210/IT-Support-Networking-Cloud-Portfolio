@@ -1,0 +1,7 @@
+component,make_model,key_spec,user_replaceable
+Motherboard,TO_BE_FILLED,Manufacturer and model,Verify from manufacturer documentation
+CPU,TO_BE_FILLED,Model and core count,Verify for this PC
+RAM,TO_BE_FILLED,Capacity and type,Verify for this PC
+Storage,TO_BE_FILLED,Drive model capacity and media type,Verify for this PC
+GPU,TO_BE_FILLED,Graphics adapter model and memory if available,Verify for this PC
+Power source,TO_BE_FILLED,Desktop PSU model/wattage or laptop AC adapter rating,Verify from label
