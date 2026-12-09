@@ -1,0 +1,34 @@
+# Day 1 Hardware Passport
+
+**Operating system:** Windows 11  
+**Collection date:** 9 December 2026  
+**Collection method:** Windows PowerShell CIM and storage inventory commands
+
+## Detected hardware
+
+| Component | Detected result |
+|---|---|
+| CPU | AMD Ryzen 5 7535HS with Radeon Graphics |
+| CPU cores | 6 physical cores |
+| Logical processors | 12 |
+| Memory | 7.21 GB total physical memory reported by Windows |
+| Storage drive | WD PC SN810 SDCPNRY-512G-1006 |
+| Storage type | SSD |
+| Storage capacity | 476.94 GB reported by Windows storage inventory |
+| Integrated graphics | AMD Radeon(TM) Graphics |
+| Dedicated graphics | NVIDIA GeForce RTX 2050 |
+| Motherboard manufacturer | HP |
+| Motherboard product identifier | 8C30 |
+
+## Notes and limitations
+
+- The memory value is the amount Windows reported as total physical memory. It is not being treated as the exact installed DIMM capacity; confirm the installed module size and memory type before documenting those details.
+- The storage capacity is the value returned by `Get-PhysicalDisk`. Advertised drive capacity and Windows-reported usable capacity can differ.
+- The graphics inventory lists both AMD Radeon(TM) Graphics and NVIDIA GeForce RTX 2050. The AMD entry is the integrated graphics adapter and the NVIDIA entry is the discrete graphics adapter.
+- The motherboard identifier is recorded exactly as reported by Windows. A full retail motherboard model or board revision was not returned.
+- Power supply / AC adapter make, model and wattage were not included in the collected report and must be checked from the physical label or manufacturer documentation.
+- User-replaceability has not been assumed. Verify each component against the exact laptop/PC service manual before marking it replaceable.
+
+## Evidence
+
+The source data was supplied from the user's PowerShell-generated `day1_specs.txt` report. The original local report is retained by the user; no local computer access was performed by the assistant.
