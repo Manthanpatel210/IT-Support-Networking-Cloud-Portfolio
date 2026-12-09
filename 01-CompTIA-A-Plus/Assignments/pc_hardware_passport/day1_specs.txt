@@ -20,6 +20,8 @@
 | Storage capacity | 476.94 GB reported by Windows storage inventory |
 | Integrated graphics | AMD Radeon(TM) Graphics |
 | Dedicated graphics | NVIDIA GeForce RTX 2050 |
+| Laptop manufacturer | HP |
+| Laptop model family | Victus by HP Gaming Laptop 15-fb1xxx |
 | Motherboard manufacturer | HP |
 | Motherboard product identifier | 8C30 |
 
@@ -29,10 +31,16 @@
 - The memory type (for example, DDR5) has not yet been independently verified from the module or HP specifications. The reported `Speed` value is recorded as 4800; Windows reports this field in MHz.
 - The storage capacity is the value returned by `Get-PhysicalDisk`. Advertised drive capacity and Windows-reported usable capacity can differ.
 - The graphics inventory lists both AMD Radeon(TM) Graphics and NVIDIA GeForce RTX 2050. The AMD entry is the integrated graphics adapter and the NVIDIA entry is the discrete graphics adapter.
-- The motherboard manufacturer is HP and the board product identifier is 8C30. The computer-system query returned manufacturer HP, but the user-provided output did not include a system model value. The exact laptop model is still unconfirmed.
+- The motherboard manufacturer is HP and the board product identifier is 8C30.
+- Windows reports the computer model as `Victus by HP Gaming Laptop 15-fb1xxx`. This is a model family identifier, not the complete product/SKU number.
 - Power supply / AC adapter make, model and wattage were not included in the collected report and must be checked from the physical label or manufacturer documentation.
 - Memory module replaceability is not confirmed; check the exact HP service manual before recording yes/no.
-- User-replaceability has not been assumed. Verify each component against the exact laptop/PC service manual before marking it replaceable.
+- User-replaceability has not been assumed. HP's public search results identify the 15-fb1xxx family, but a family-level identifier does not confirm every part's replacement status. Verify using the exact product number and the matching service documentation before marking any component replaceable.
+
+## Manufacturer reference
+
+- HP support page for the Victus 15-fb1xxx family: https://support.hp.com/emea_middle_east-en/drivers/victus-by-hp-15.6-inch-gaming-laptop-15-fb1000/model/2101704034?sku=9T020U8
+- HP's support documentation uses the `15-fb1xxx` family designation. The exact product number for this user's laptop has not yet been collected.
 
 ## Evidence
 
