@@ -232,7 +232,7 @@ For replaceability, check the computer manufacturer's support/service documentat
 
 ## Progress update — 2026-12-09
 
-The user supplied a Windows 11 hardware report, memory-module information and computer model. The collected values are recorded in [`pc_hardware_passport/day1_specs.txt`](pc_hardware_passport/day1_specs.txt). Confirmed values: AMD Ryzen 5 7535HS (6 cores / 12 logical processors), one Samsung M425R1GB4BB0-CQKOL memory module (8 GB; speed field reports 4800), 7.21 GB total physical memory reported by `Win32_ComputerSystem`, WD PC SN810 SDCPNRY-512G-1006 SSD (476.94 GB reported), AMD Radeon(TM) Graphics, NVIDIA GeForce RTX 2050, HP motherboard product identifier 8C30, and laptop family `Victus by HP Gaming Laptop 15-fb1xxx`. The exact product/SKU number is still unknown. RAM type, power adapter details, component replaceability, diagram and idle/load evidence are not yet verified or complete. HP's support portal has a family-level listing for the 15-fb1xxx series; use the exact product number to confirm matching documentation before marking replaceability.
+The user supplied a Windows 11 hardware report, memory-module information and computer model. The collected values are recorded in [`pc_hardware_passport/day1_specs.txt`](pc_hardware_passport/day1_specs.txt). Confirmed values: AMD Ryzen 5 7535HS (6 cores / 12 logical processors), one Samsung M425R1GB4BB0-CQKOL memory module (8 GB; speed field reports 4800), 7.21 GB total physical memory reported by `Win32_ComputerSystem`, WD PC SN810 SDCPNRY-512G-1006 SSD (476.94 GB reported), AMD Radeon(TM) Graphics, NVIDIA GeForce RTX 2050, HP motherboard product identifier 8C30, and laptop family `Victus by HP Gaming Laptop 15-fb1xxx`. The user subsequently supplied HP product number `8L083PA#ACJ`. HP's support portal identifies base product `8L083PA` as `Victus Gaming Laptop 15-fb1001AX`. RAM type, power adapter details, component replaceability, diagram and idle/load evidence are not yet fully verified or complete. Kingston's third-party compatibility configurator lists the matching `8L083PA` system part number and indicates removable DDR5 memory with two sockets; this is useful compatibility evidence but is not a substitute for HP service documentation.
 
 ## Final submission checklist
 
@@ -256,7 +256,7 @@ The user supplied a Windows 11 hardware report, memory-module information and co
 
 **Status:** In progress — Task 1 collected; Tasks 2–4 and additional verification pending  
 **Date completed:** _Add only after completing the work._  
-**Validation notes:** Windows 11 hardware details supplied by the user and recorded. Installed RAM module details, adapter rating, replaceability and performance evidence remain unverified.  
+**Validation notes:** Windows 11 hardware details and HP product number `8L083PA#ACJ` supplied by the user and recorded. HP identifies the product as `Victus Gaming Laptop 15-fb1001AX`. Installed RAM module details are recorded; adapter rating, official service/replaceability confirmation and performance evidence remain unverified.  
 **Evidence review:** _Mark complete only after checking all four tasks._
 
 This assignment is complete only when the required evidence has been created and reviewed. The assignment being listed in this repository is not evidence that it has already been performed.
