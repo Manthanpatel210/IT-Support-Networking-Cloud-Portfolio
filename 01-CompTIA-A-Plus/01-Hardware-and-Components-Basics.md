@@ -196,3 +196,12 @@ After studying this module, practise the following with a powered-off desktop or
 - Disconnect mains power before installing or removing internal components, and use ESD precautions.
 - Never force CPUs, RAM or expansion cards into sockets or slots.
 - This page documents study material and model answers. It does not indicate that the learner has completed the module, performed a practical build, passed a CompTIA exam or earned a certification.
+
+
+## Day 1 practical assignment — Hardware Components Passport
+
+The practical assignment for this module is documented separately so the study guide remains easy to navigate.
+
+**Assignment:** [Day 1 — Hardware Components Passport](Assignments/Day-01-Hardware-Components-Assignment.md)
+
+It requires an actual hardware specification report, an original file-save journey diagram, idle/workload evidence and a six-row component inventory. The assignment status remains **not started** until the learner completes and reviews the evidence.
