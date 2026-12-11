@@ -8,7 +8,7 @@ This section records study and practical work for the A+ hardware and support to
 |---:|---|---|---|
 | 1 | Hardware and Components Basics — understanding hardware and its components | [29 interview questions with model answers](01-Hardware-and-Components-Basics.md) · [Day 1 practical hardware passport assignment](Assignments/Day-01-Hardware-Components-Assignment.md) | Study guide and assignment added; practical work not yet submitted |
 | 2 | A+ — Peripherals and Power Supply | [36 interview questions with model answers](02-Peripherals-and-Power-Supply.md) | Study guide added; learning in progress |
-| 3 | A+ — Understanding and Maintenance of Networks | [22 interview questions with model answers](03-Understanding-and-Maintenance-of-Networks.md) | Study guide added; learning in progress |
+| 3 | A+ — Understanding and Maintenance of Networks | [22 interview questions with model answers and Day 1 lesson + practical assignment](03-Understanding-and-Maintenance-of-Networks.md#day-1-introduction-to-networking-hardware) | Study guide added; Day 1 lesson and assignment in progress |
 | 4 | A+ — Troubleshooting and Helpdesk | [25 interview questions with model answers](04-Troubleshooting-and-Helpdesk.md) | Study guide added; learning in progress |
 | 5 | Windows Operating System | [25 interview questions with model answers](05-Windows-Operating-System.md) | Study guide added; learning in progress |
 
