@@ -11,6 +11,97 @@
 
 ---
 
+## Day 1: Introduction to Networking Hardware
+
+**Theory duration:** 1 hour  
+**Status:** Incompleted
+
+### Theory topics
+
+Study the purpose and differences between:
+
+- Modems and optical network terminals (ONTs)
+- Routers
+- Network switches
+- Wireless access points
+- Network cables, including Ethernet and fibre
+
+Understand how these devices work together in a typical home network. A single home gateway may combine modem/ONT-related access equipment, router, switch ports and Wi-Fi access point functions.
+
+### Practical assignment — CA work-from-home network inventory
+
+**Scenario:** Build a network inventory for the fictional CA firm **Mehta & Shah Associates**. One partner works from home, using a home network in a way similar to your own.
+
+**Important constraint:** Observe your own network only. Do not sign in to, reconfigure, reset, unplug, or otherwise change any modem, router, access point, phone or other network device. Do not include passwords, administrator credentials, public IP addresses, serial numbers, or other sensitive information in the submitted files.
+
+#### Task 1 — Create the device inventory
+
+Create a file named `ca_wfh_device_inventory.csv`.
+
+List at least five devices on your own home network, for example:
+
+- Modem or ONT
+- Router
+- Wi-Fi access point
+- Laptop
+- Mobile phone
+
+Use these CSV columns:
+
+```csv
+device_name,role,wired_or_wifi,room,default_gateway
+```
+
+Add one row per role, even when a single physical box performs multiple roles. For example, if one home gateway acts as both router and Wi-Fi access point, record a separate row for each role and make it clear that both roles belong to the same physical device. Do not invent a device you cannot identify.
+
+#### Task 2 — Identify the router using laptop network details
+
+Save your laptop's network configuration to `ca_wfh_laptop_details.txt`.
+
+- **Windows:** Run `ipconfig /all` in Command Prompt or PowerShell.
+- **Linux:** Run `ip addr` and `ip route`.
+
+Use the default gateway shown by the active network connection to identify the router/gateway in your inventory. Add the `default_gateway` column to the CSV if it is not already present. Put the gateway address only on the router row; leave it empty on every other row.
+
+Treat the default gateway as evidence of the device acting as the laptop's next-hop router on that connection. In a combined home gateway, the same physical unit may provide multiple network roles.
+
+#### Task 3 — Capture details while connected to your phone hotspot
+
+Connect your laptop to your own phone's hotspot, then capture the laptop's network details again using the same operating-system command(s).
+
+Save the output as `ca_wfh_hotspot_details.txt`.
+
+In this setup, the phone commonly provides both the mobile internet connection and the local routing/hotspot function. Confirm that the default gateway in the hotspot capture differs from the default gateway in `ca_wfh_laptop_details.txt`. If it does not differ, stop and investigate the connection and captured interface; do not fabricate an address or result.
+
+Before submitting, review both text files and redact unrelated adapter details or identifiers that could expose personal information. Keep only the minimum network details needed to demonstrate the active connection and default gateway.
+
+#### Task 4 — Draw the network map
+
+Create `ca_wfh_network_map.jpg`. A hand-drawn diagram photographed clearly is acceptable.
+
+The map must show:
+
+- Every device listed in your inventory
+- Which connections are wired and which are Wi-Fi
+- The cable or wireless link between each connected pair of devices
+- The real default gateway address from the home-network capture
+- The different default gateway from the phone-hotspot capture, clearly labelled as the hotspot scenario
+
+Do not guess connections. If a device's exact connection path is unknown, label it as unknown rather than inventing it.
+
+#### Submission checklist
+
+Submit these four files:
+
+- [ ] `ca_wfh_device_inventory.csv`
+- [ ] `ca_wfh_laptop_details.txt`
+- [ ] `ca_wfh_hotspot_details.txt`
+- [ ] `ca_wfh_network_map.jpg`
+
+**Completion status:** Incompleted until all four files are prepared, checked for sensitive information, and submitted for review. Do not mark the assignment complete merely because the instructions have been added to GitHub.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is the main purpose of a modem in a network?
