@@ -100,6 +100,140 @@ Submit these four files:
 
 **Completion status:** Incompleted until all four files are prepared, checked for sensitive information, and submitted for review. Do not mark the assignment complete merely because the instructions have been added to GitHub.
 
+
+## Day 2: Routers and Switches
+
+**Theory duration:** 30 minutes  
+**Practical duration:** 30 minutes  
+**Status:** Incompleted
+
+### Theory topics
+
+Understand the basic functions and differences between routers and switches.
+
+- **Router:** Connects different IP networks and forwards packets using IP addresses and routing information. In a home network, it commonly acts as the default gateway and may also provide DHCP, NAT, firewalling and Wi-Fi.
+- **Switch:** Connects devices within a local area network (LAN) and forwards Ethernet frames using MAC addresses. A switch commonly provides multiple wired Ethernet ports.
+- **Home gateway:** Many home devices combine a router, Ethernet switch and wireless access point in one physical unit.
+
+Remember: a router moves traffic between networks; a switch primarily connects devices within the same LAN. A router may contain an integrated switch, so the number of boxes does not always equal the number of network roles.
+
+### Practical observation
+
+Look at your router and, if available, a separate switch. Identify and record the printed names of their ports and front-panel LEDs. Observe their states; do not unplug cables, press reset buttons, change settings or sign in to either device.
+
+### Practical assignment — Patel Kirana Mart head-office LAN observation
+
+**Scenario:** Document the local network for a fictional **Patel Kirana Mart head office desk**, using your own laptop, phone and home router as the observation environment.
+
+**Safety and privacy constraints:** Look and photograph only. Do not unplug or move connected cables, sign in to network devices, change settings, or press any buttons. Never publish your Wi-Fi password, router administrator credentials, serial number, public IP address or other private identifiers. Redact sensitive details from photographs and command output before submission. Use only your own network and devices, with permission from the device owner.
+
+#### Task 1 — Prove the laptop and phone are on the same LAN
+
+Connect both your laptop and phone to the same home Wi-Fi network. Create `kirana_ho_lan_members.txt` and record for each device:
+
+- Device name (for example, Laptop or Phone)
+- IP address
+- Subnet mask or prefix length
+- Default gateway
+
+On Windows, use `ipconfig` or `ipconfig /all` and identify the active Wi-Fi adapter. On a phone, open the details page for the connected Wi-Fi network and read its IP address, subnet/prefix and gateway fields. Menu names vary by phone model and operating-system version.
+
+**Required check:** The laptop and phone must show the same default gateway while connected to the same home Wi-Fi. Their IP addresses should be in the same subnet, based on the recorded subnet mask or prefix. If the gateway differs, check that both devices are connected to the same network and that you are reading the active interface; do not invent or alter values to make them match.
+
+Use this structure (replace the examples with your actual observations; do not submit example values as real results):
+
+```text
+Scenario: Patel Kirana Mart — Head Office Desk (fictional)
+Connection: Same home Wi-Fi
+
+Laptop
+IP address:
+Subnet mask / prefix length:
+Default gateway:
+
+Phone
+IP address:
+Subnet mask / prefix length:
+Default gateway:
+
+Same default gateway on both devices: Yes / No
+```
+
+#### Task 2 — Capture the laptop's ARP neighbour table
+
+With the laptop connected to the same home Wi-Fi:
+
+1. Open two websites in your browser to generate normal network activity.
+2. Open Command Prompt or PowerShell on Windows.
+3. Run `arp -a` and save or copy the output into `kirana_ho_arp.txt`. On macOS, use `arp -a`; on Linux, use `ip neigh`.
+4. Find the entry whose IP address matches the laptop's default gateway recorded in Task 1.
+5. Add a `<--` note to that gateway entry in your saved text file.
+
+Ignore multicast entries beginning with `224.` or `239.` and the broadcast address ending in `.255`, as specified in this exercise. Do not assume every remaining entry is a separate physical device: neighbour tables can contain stale or temporary entries, and an ARP table shows local IPv4 address-to-link-layer address mappings rather than a list of every website visited.
+
+Example annotation format only:
+
+```text
+<gateway-IP>    <gateway-MAC-address>    dynamic    <-- Default gateway
+```
+
+Replace the placeholders with the actual gateway IP and hardware address from your own output. If the gateway entry is missing, generate normal local network traffic and inspect the table again; do not fabricate an entry.
+
+#### Task 3 — Compare the gateway MAC address with the router label
+
+Create `gateway_mac_match.txt`. Record the gateway hardware address shown for the default-gateway IP in `kirana_ho_arp.txt`, then compare it with the relevant MAC address printed on your router's physical label.
+
+- Check the label carefully; a router may print separate LAN, WAN, Wi-Fi or other hardware addresses.
+- Compare the first three hexadecimal pairs (the OUI/vendor prefix) as the assignment hint describes. This can help identify the manufacturer, but it does not prove that two full MAC addresses are identical.
+- If the router label lists multiple addresses and it is unclear which one corresponds to the LAN interface, record that uncertainty rather than claiming a match.
+- Save a cropped photo of the relevant label as `router_label.jpg`.
+- Before saving, cover or permanently redact the Wi-Fi password, serial number, QR codes and any other credentials or unique identifiers. Do not upload an unredacted label photo.
+
+Use this structure:
+
+```text
+Scenario: Patel Kirana Mart — Head Office Desk (fictional)
+Gateway IP:
+Gateway MAC from ARP table:
+MAC address from router label:
+First three hexadecimal pairs match: Yes / No
+Full MAC addresses match: Yes / No / Unable to confirm
+Notes:
+Photo: router_label.jpg
+```
+
+Do not claim a full match based only on the first three pairs. If the addresses differ, they may refer to different router interfaces; note what you observed.
+
+#### Task 4 — Record router LED and port activity
+
+Create `router_led_activity_log.csv` with these exact columns:
+
+```csv
+led_or_port,idle_state,busy_state
+```
+
+Add one row for every LED on the router's front panel and every port on its back. Use the printed name or label for each item.
+
+- **Idle state:** Observe and record the indicator state when the laptop is not actively playing a video.
+- **Busy state:** Play a video on your laptop and observe the indicators again. Record what you actually see, such as off, steady, blinking or the visible colour.
+- If a port has no separate indicator, record `No separate LED observed` rather than guessing.
+- If an LED's meaning is unknown, record its observed state without assigning a meaning. LED colours and blink patterns vary by manufacturer and model.
+
+Do not unplug anything, disconnect a cable, press a button or change a router setting during this task. Do not assume that every blinking light means a fault; activity indicators commonly blink during data transfer.
+
+#### Submission checklist
+
+Submit these four files:
+
+- [ ] `kirana_ho_lan_members.txt`
+- [ ] `kirana_ho_arp.txt`
+- [ ] `gateway_mac_match.txt`
+- [ ] `router_label.jpg` (cropped and sensitive details redacted)
+- [ ] `router_led_activity_log.csv`
+
+**Completion status:** Incompleted until all five files are prepared, checked for accuracy and sensitive information, and submitted for review. Adding this assignment to GitHub does not mean the practical work has been completed.
+
+
 ---
 
 ## Interview questions and model answers
