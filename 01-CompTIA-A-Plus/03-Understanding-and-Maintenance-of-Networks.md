@@ -234,6 +234,176 @@ Submit these four files:
 **Completion status:** Incompleted until all five files are prepared, checked for accuracy and sensitive information, and submitted for review. Adding this assignment to GitHub does not mean the practical work has been completed.
 
 
+
+## Day 3: Configuring Basic Network Hardware
+
+**Theory duration:** 30 minutes  
+**Practical duration:** 30 minutes  
+**Status:** Incompleted
+
+### Theory topics — IP addressing and network configuration
+
+Study these concepts before starting the practical work:
+
+- **IPv4 address:** A 32-bit logical address assigned to a network interface.
+- **Subnet mask / prefix length:** Identifies the network portion and host portion of an IPv4 address. For example, `255.255.255.0` is `/24`.
+- **Network address:** Identifies the subnet; it is not assigned to an ordinary host.
+- **Broadcast address:** The directed IPv4 broadcast address for the subnet; it is not assigned to an ordinary host.
+- **Usable host range:** Addresses between the network and broadcast addresses on a conventional IPv4 subnet. Special cases such as /31 and /32 have different rules.
+- **Default gateway:** The router address a device uses to reach destinations outside its local subnet.
+- **DHCP:** Automatically supplies network configuration such as an IP address, subnet mask, default gateway and DNS servers.
+- **Static IP configuration:** Manually sets an address and related network settings. It must be valid for the subnet and must not conflict with another device or the DHCP pool.
+
+A router's sign-in page is not the same as its configuration screen after login. This assignment only asks you to view the sign-in page; do not enter credentials or change router settings.
+
+### Practical assignment — Hotel Sabarmati Residency network configuration
+
+**Scenario:** Prepare basic network setup records for the front desk of the fictional **Hotel Sabarmati Residency**, using your own laptop and home Wi-Fi / phone hotspot as the observation and practice environment.
+
+**Safety constraints:** Do not sign in to your router or change any router setting. For the static-address exercise, change only the laptop's phone-hotspot network adapter, never the home Wi-Fi or Ethernet adapter. Do not proceed with a guessed address. If you cannot confidently identify an unused address in the hotspot subnet, stop and ask for guidance before applying a static configuration. Restore the hotspot adapter to automatic IP and DNS settings at the end. Do not publish passwords, credentials, public IP addresses, or other private information.
+
+#### Task 1 — Create the router default-setup card
+
+Create `hotel_router_default_card.txt` while your laptop is connected to your home Wi-Fi.
+
+1. On Windows, open Command Prompt or PowerShell and run `ipconfig /all`.
+2. Under the active Wi-Fi adapter, find and copy these items into the text file:
+   - Default Gateway
+   - DHCP Enabled
+   - DHCP Server
+   - Lease Obtained and Lease Expires (the lease lines, if shown)
+3. Open a browser and enter the default gateway address in the address bar. If the address does not open, try adding `http://` before the address. Some routers use HTTPS or a different documented management address; do not bypass browser security warnings.
+4. Capture the router sign-in page as `router_login_page.png`. The screenshot should show the sign-in page only, not a signed-in configuration page.
+5. Do not enter a username or password, attempt default credentials, or change any router setting.
+
+Suggested text-file layout:
+
+```text
+Scenario: Hotel Sabarmati Residency — Front Desk (fictional)
+Laptop connection: Home Wi-Fi
+
+Default Gateway:
+DHCP Enabled:
+DHCP Server:
+Lease Obtained:
+Lease Expires:
+
+Router sign-in page screenshot: router_login_page.png
+Accessed sign-in page only: Yes / No
+No credentials entered and no settings changed: Yes / No
+```
+
+If the gateway page cannot be reached, record that result and the address tested. Do not invent a screenshot or claim that the page opened.
+
+#### Task 2 — Calculate the hotspot IPv4 subnet
+
+Connect your laptop to your own phone's hotspot. Create `hotel_ip_worksheet.txt`.
+
+1. On Windows, run `ipconfig /all` and identify the active hotspot/Wi-Fi adapter. On Linux, use `ip addr` and `ip route`.
+2. Record the actual IPv4 address, subnet mask (or prefix length), default gateway and DNS server information shown for that interface.
+3. Work out the subnet values from the actual address and mask/prefix. Do not assume that every phone hotspot uses the same subnet size. In particular, do not assume the hotspot is /28; check your own configuration.
+4. Show the calculation line by line. For a conventional subnet with prefix lengths /0 through /30:
+   - Network address = IPv4 address bitwise AND subnet mask.
+   - Broadcast address = network address OR the inverse of the subnet mask.
+   - Total addresses = (2^{32-prefix}).
+   - Usable host addresses = total addresses minus 2.
+   - First usable address = network address plus 1.
+   - Last usable address = broadcast address minus 1.
+   These usable-host rules do not apply unchanged to /31 or /32; if your observed prefix is /31 or /32, stop and note that the ordinary host-range formula is not applicable.
+
+Suggested worksheet layout:
+
+```text
+Scenario: Hotel Sabarmati Residency — Laptop on phone hotspot
+
+IPv4 address:
+Subnet mask:
+Prefix length:
+Default gateway:
+DNS server(s):
+
+Working:
+1. Prefix length and subnet mask:
+2. Network address:
+3. Broadcast address:
+4. Total addresses:
+5. Usable host count:
+6. First usable address:
+7. Last usable address:
+
+Commands used:
+Notes:
+```
+
+For Windows, you can use the built-in `ipconfig /all` for the observed values. If you want to verify the subnet arithmetic, use a trusted calculator or ask for a step-by-step check; keep your working visible in the worksheet.
+
+#### Task 3 — Temporarily configure a static address on the hotspot adapter
+
+Create `hotel_static_proof.txt`. This task changes the laptop's network configuration temporarily, so follow the checks carefully.
+
+**Before changing anything:**
+
+- Confirm the laptop is connected to your phone's hotspot, not home Wi-Fi or Ethernet.
+- Copy the hotspot default gateway and DNS value(s) from Task 2.
+- Choose an address inside the calculated usable range. It must not be the network address, broadcast address, gateway address or an address already used by another hotspot client.
+- A worksheet calculation alone cannot prove an address is unused. If the phone does not show its DHCP pool, you cannot verify that the candidate is free, or you are unsure how to check, do not guess or apply the static address. Pause and ask for help.
+- Do not use an address from a different network or copy a random example from the internet.
+
+**Windows procedure (only after the address is confirmed safe to use):**
+
+1. Open **Settings → Network & internet → Advanced network settings**.
+2. Identify the Wi-Fi adapter currently connected to your phone hotspot. Be certain it is the hotspot adapter.
+3. Open that adapter's properties and edit its IP assignment. Select **Manual**, enable IPv4, and enter the chosen unused IPv4 address, the exact subnet mask, the hotspot's default gateway, and the gateway as DNS as required by the assignment.
+4. Save the settings. Do not change any other adapter.
+5. Run `ipconfig /all` and record the hotspot adapter details in `hotel_static_proof.txt`. Confirm that it shows **DHCP Enabled: No**.
+6. Open one website to test connectivity. Record whether it loads. If connectivity fails or an address conflict warning appears, restore automatic settings immediately; do not keep trying different guessed addresses.
+
+**Restore automatic configuration immediately after the test:**
+
+1. Return to the same hotspot adapter's IP assignment settings.
+2. Set IPv4 address assignment back to **Automatic (DHCP)** and DNS assignment back to automatic.
+3. Save, reconnect to the phone hotspot if needed, and run `ipconfig /all` again.
+4. Append this new output to `hotel_static_proof.txt`, clearly labelled **After restoring automatic IP and DNS**. Confirm that DHCP is enabled again.
+
+Suggested proof-file layout:
+
+```text
+Scenario: Hotel Sabarmati Residency — Laptop on phone hotspot
+
+Static configuration
+Adapter name:
+Static IPv4 address:
+Subnet mask:
+Default gateway:
+DNS server:
+DHCP Enabled:
+Website test: Successful / Unsuccessful
+Notes:
+
+After restoring automatic IP and DNS
+Adapter name:
+IPv4 address:
+Subnet mask:
+Default gateway:
+DNS server:
+DHCP Enabled:
+Automatic IP and DNS restored: Yes / No
+```
+
+Do not include unrelated adapter output, public IP details, Wi-Fi passwords or other sensitive information. If the static configuration cannot be safely completed, document why and leave the adapter on automatic settings; an honest incomplete result is better than a fabricated proof.
+
+#### Submission checklist
+
+Submit these four files:
+
+- [ ] `hotel_router_default_card.txt`
+- [ ] `router_login_page.png`
+- [ ] `hotel_ip_worksheet.txt`
+- [ ] `hotel_static_proof.txt` (include both the static proof and the later automatic-configuration output)
+
+**Completion status:** Incompleted until all four files are prepared, checked for accuracy and privacy, and submitted for review. Adding the instructions to GitHub does not mean the practical tasks have been completed.
+
+
 ---
 
 ## Interview questions and model answers
