@@ -18,11 +18,6 @@ This section records the cloud computing course modules shared for this learning
 | 10 | Containers and Kubernetes | Not started |
 | 11 | Serverless Architectures | Not started |
 
-## Learning lessons
-
-| Day | Lesson | Type | Planned time | Status |
-|---:|---|---|---:|---|
-| 1 | [Introduction to Networking Hardware](Day-01-Introduction-to-Networking-Hardware.md) | Theory | 60 minutes | Not started |
 
 ## Evidence to add as learning progresses
 
