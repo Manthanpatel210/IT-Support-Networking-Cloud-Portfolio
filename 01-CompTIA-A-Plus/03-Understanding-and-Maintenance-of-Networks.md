@@ -404,6 +404,121 @@ Submit these four files:
 **Completion status:** Incompleted until all four files are prepared, checked for accuracy and privacy, and submitted for review. Adding the instructions to GitHub does not mean the practical tasks have been completed.
 
 
+
+## Day 4: Network Cable Types and Tools
+
+**Theory duration:** 30 minutes  
+**Practical duration:** 30 minutes  
+**Status:** Incompleted
+
+### Theory topics — cable types and termination tools
+
+Study the purpose, construction and common uses of these cable types:
+
+- **Twisted-pair Ethernet copper:** Cat5e, Cat6 and Cat6A are common examples. They use four twisted pairs of copper conductors and commonly terminate in 8P8C modular plugs (often called RJ45). Categories differ in supported performance and installation limits.
+- **Fiber-optic cable:** Carries data as light through glass or plastic optical fiber. Single-mode and multimode fiber use different optical characteristics and equipment. Connector examples include LC and SC.
+- **Coaxial cable:** Uses a central conductor, insulation, shielding and an outer jacket. It may be used for cable internet, television or other RF services.
+- **Patch cable:** A short, factory-terminated cable used to connect equipment, such as a router to an ONT or a computer to a switch.
+
+Recognise these tools and their purposes:
+
+- **Cable stripper:** Removes the outer jacket carefully without nicking the conductors.
+- **Flush cutter / cable cutter:** Cuts cable and trims conductors evenly.
+- **Ethernet crimping tool:** Terminates compatible 8P8C plugs onto suitable twisted-pair cable.
+- **Cable tester:** Checks wire-map continuity and can identify opens, shorts, reversals and some miswiring faults. A basic tester does not certify cable performance.
+- **Punch-down tool:** Terminates suitable solid copper conductors into compatible keystone jacks or patch panels; it is not used to crimp modular plugs.
+
+For Ethernet pinouts, learn **T568A** and **T568B**. A straight-through cable uses the same standard at both ends. T568B pin order is white/orange, orange, white/green, blue, white/blue, green, white/brown, brown. T568A pin order is white/green, green, white/orange, blue, white/blue, orange, white/brown, brown.
+
+### Practical assignment — Gurukul Coaching Institute cable audit
+
+**Scenario:** Prepare a cable inventory and inspection report for the fictional **Gurukul Coaching Institute**, using cables visible in your own home as the observation environment.
+
+**Safety constraints:**
+- Do not unplug, pull, move, sharply bend, crush or otherwise disturb any cable, especially cables currently in use by your family.
+- Never look into a fibre connector or fibre end. Do not disconnect fibre equipment or attempt to inspect an optical signal.
+- Do not cut, strip or crimp a cable that is in use. For the pinout and test tasks, use only a spare Ethernet patch cable, or the straight-through cable you made in class if you still have it.
+- If you do not have a spare cable, stop and ask for an alternative; do not use a live cable.
+- Keep photographs free of passwords, serial numbers, QR codes, account details and other sensitive information.
+
+#### Task 1 — Create the cable inventory
+
+Create `gurukul_cable_inventory.csv`.
+
+List every network-related cable you can safely see at home, such as an Ethernet patch cable between the router and ONT, a visible fibre lead, or a coaxial lead. Do not move equipment to see hidden cable sections. If you cannot confidently identify a cable, record it as unknown rather than guessing.
+
+Use these exact columns:
+
+```csv
+cable_type,category_or_marking,shielded,connector,joins_what_to_what,tool_to_re-terminate,photo_file
+```
+
+Guidance:
+- **cable_type:** Ethernet copper, fibre-optic, coaxial or unknown.
+- **category_or_marking:** Record visible printing such as Cat5e, Cat6, OS1, OM3 or RG6. If no marking is visible, write `Not visible`.
+- **shielded:** Record only what the jacket marking or reliable product label confirms (for example, U/UTP, F/UTP or S/FTP); otherwise write `Unknown`.
+- **connector:** Record only what is safely visible, such as 8P8C/RJ45-style, LC, SC, coaxial F-type or unknown.
+- **joins_what_to_what:** Describe the two endpoints only when you can identify them without moving the cable.
+- **tool_to_re-terminate:** Name the appropriate tool for that cable/connector, or write `Specialist termination required` / `Unknown` if unsure. Do not attempt re-termination.
+- **photo_file:** Give each cable its own photo filename, for example `cable_01.jpg`.
+
+Take one clear photo per cable, where practical, without unplugging, pulling or bending it. If a cable is hidden or cannot be photographed safely, state that in the CSV and do not force access.
+
+#### Task 2 — Record the pinout of one spare Ethernet cable
+
+Create `gurukul_pinout_record.csv` for one spare Ethernet cable. Use the straight-through cable you crimped in class if you kept it; otherwise use a spare patch cable at home. Never unplug a cable that your family is using.
+
+Use these exact columns:
+
+```csv
+cable_id,end,pin_1,pin_2,pin_3,pin_4,pin_5,pin_6,pin_7,pin_8,standard,photo_file
+```
+
+1. Give the cable a simple ID, such as `spare_ethernet_01`.
+2. Inspect both plugs without opening or damaging them. Use your phone torch to help see the conductor colours through a clear plug, if needed.
+3. View both ends from the same orientation: hold each plug with the gold contacts facing you and the clip on the same side for both observations. Keep the pin numbering orientation consistent; pin 1 is the leftmost contact when viewed with the contacts facing you and the clip away from you.
+4. Record the wire colour at pins 1 through 8 for **End A** and **End B**.
+5. Record whether each end follows T568A, T568B or Other. If the colours are unclear, record `Unable to confirm` rather than guessing.
+6. Take two photos, one of each plug, and name them `gurukul_plug_end_a.jpg` and `gurukul_plug_end_b.jpg`.
+
+A straight-through cable should have the same pinout standard and corresponding conductor order at both ends. Do not assume it is straight-through just because it looks like a normal patch cable; use your recorded observations.
+
+#### Task 3 — Create the cable test report
+
+Create `gurukul_cable_test_report.csv` for the **same spare cable** used in Task 2.
+
+Use these exact columns:
+
+```csv
+cable_id,check,result,observation
+```
+
+Add one row for each check below. Use `Pass`, `Fail` or `Unable to verify` in the result column, and describe what you actually observed.
+
+1. **Jacket damage:** Check for visible cuts, splits, crushing, kinks or exposed inner layers. Do not bend the cable to look for damage.
+2. **Plug clip intact:** Check that both plug retaining clips are present and not visibly broken. Do not force a plug into a port.
+3. **Wires reach plug end:** Through each clear plug, check whether all eight conductors appear fully inserted up to the front of the plug. If the plug is opaque or unclear, use `Unable to verify`.
+4. **Measured length against printed length:** Record the cable's measured length and compare it with the length printed on the jacket or label, if present. Do not stretch or pull the cable to measure it. If there is no printed length, record `No printed length` and mark the comparison `Unable to verify`. Do not invent a printed value.
+5. **Pinout equal on both ends:** Compare End A and End B in your pinout record. The same standard and corresponding wire colours should appear in the same pin positions for a straight-through cable.
+
+Add a final row with `check=Overall verdict`. Mark it `Pass` only if all required checks are verified and pass; mark it `Fail` if a verified check fails; otherwise use `Unable to verify` and explain what is missing. This is a visual inspection unless you have access to a suitable cable tester; do not claim electrical certification or a successful tester result unless you actually performed that test.
+
+#### Submission checklist
+
+Submit these three CSV files:
+
+- [ ] `gurukul_cable_inventory.csv`
+- [ ] `gurukul_pinout_record.csv`
+- [ ] `gurukul_cable_test_report.csv`
+
+Also include the supporting photographs:
+
+- [ ] One photo per cable listed in the inventory, where safe and practical
+- [ ] `gurukul_plug_end_a.jpg`
+- [ ] `gurukul_plug_end_b.jpg`
+
+**Completion status:** Incompleted until the records and supporting photographs are prepared and reviewed for accuracy and privacy. Adding the assignment to GitHub does not mean the cable has been crimped, inspected or tested.
+
 ---
 
 ## Interview questions and model answers
