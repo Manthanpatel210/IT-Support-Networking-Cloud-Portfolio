@@ -14,7 +14,6 @@
 ## Day 1: Introduction to Networking Hardware
 
 **Theory duration:** 1 hour  
-**Status:** Incompleted
 
 ### Theory topics
 
@@ -98,14 +97,12 @@ Submit these four files:
 - [ ] `ca_wfh_hotspot_details.txt`
 - [ ] `ca_wfh_network_map.jpg`
 
-**Completion status:** Incompleted until all four files are prepared, checked for sensitive information, and submitted for review. Do not mark the assignment complete merely because the instructions have been added to GitHub.
 
 
 ## Day 2: Routers and Switches
 
 **Theory duration:** 30 minutes  
 **Practical duration:** 30 minutes  
-**Status:** Incompleted
 
 ### Theory topics
 
@@ -231,7 +228,6 @@ Submit these four files:
 - [ ] `router_label.jpg` (cropped and sensitive details redacted)
 - [ ] `router_led_activity_log.csv`
 
-**Completion status:** Incompleted until all five files are prepared, checked for accuracy and sensitive information, and submitted for review. Adding this assignment to GitHub does not mean the practical work has been completed.
 
 
 
@@ -239,7 +235,6 @@ Submit these four files:
 
 **Theory duration:** 30 minutes  
 **Practical duration:** 30 minutes  
-**Status:** Incompleted
 
 ### Theory topics — IP addressing and network configuration
 
@@ -401,7 +396,6 @@ Submit these four files:
 - [ ] `hotel_ip_worksheet.txt`
 - [ ] `hotel_static_proof.txt` (include both the static proof and the later automatic-configuration output)
 
-**Completion status:** Incompleted until all four files are prepared, checked for accuracy and privacy, and submitted for review. Adding the instructions to GitHub does not mean the practical tasks have been completed.
 
 
 
@@ -409,7 +403,6 @@ Submit these four files:
 
 **Theory duration:** 30 minutes  
 **Practical duration:** 30 minutes  
-**Status:** Incompleted
 
 ### Theory topics — cable types and termination tools
 
@@ -517,7 +510,6 @@ Also include the supporting photographs:
 - [ ] `gurukul_plug_end_a.jpg`
 - [ ] `gurukul_plug_end_b.jpg`
 
-**Completion status:** Incompleted until the records and supporting photographs are prepared and reviewed for accuracy and privacy. Adding the assignment to GitHub does not mean the cable has been crimped, inspected or tested.
 
 
 ## Day 5: Network Testing Practical
