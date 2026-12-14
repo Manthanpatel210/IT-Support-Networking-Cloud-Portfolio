@@ -519,6 +519,187 @@ Also include the supporting photographs:
 
 **Completion status:** Incompleted until the records and supporting photographs are prepared and reviewed for accuracy and privacy. Adding the assignment to GitHub does not mean the cable has been crimped, inspected or tested.
 
+
+## Day 5: Network Testing Practical
+
+**Practical duration:** 1 hour
+
+### Learning objectives
+
+Practise basic connectivity testing with `ping`, name resolution checks with `nslookup`, and route inspection with `tracert` / `traceroute`. Learn to distinguish local network reachability, internet connectivity and DNS resolution.
+
+### Practical assignment — Shreeji Pharmacy billing PC
+
+**Scenario:** Treat your Windows 11 laptop as the billing PC at the fictional **Shreeji Pharmacy** outlet. Use your own home Wi-Fi and your own phone hotspot as the test environments.
+
+**Safety and accuracy constraints:**
+- Do not change, reset or sign in to your home router. The deliberate fault in Task 2 is created only by switching mobile data off on your own phone.
+- Do not change IP settings, firewall rules, DNS settings or other network configuration for this exercise.
+- The address `192.0.2.1` belongs to a documentation-only TEST-NET range. It is expected not to reply on the public internet, but record the actual result; never claim it failed if it unexpectedly replies.
+- A gateway ping is expected to work on a functioning local hotspot, but local firewall or device behaviour can affect replies. Record what happens rather than altering settings to force a result.
+- With mobile data disabled, the laptop may still reach the phone hotspot gateway, while internet access and DNS resolution may fail. DNS caching, captive portals and phone behaviour can affect exact results; document actual observations.
+- Traceroute hops may show timeouts (`*`) because routers can filter or deprioritise probe responses. A missing hop does not by itself prove the route is broken. The first visible responding hop may not always be the gateway if the gateway does not answer trace probes.
+- Keep private information out of the report. Redact public IP addresses, device identifiers and unrelated adapter details before sharing.
+
+#### Task 1 — Build the home Wi-Fi ping ladder
+
+On home Wi-Fi, create `pharmacy_ping_ladder.txt`.
+
+For each target below, run exactly four ping requests. On Windows use `ping -n 4 TARGET`; on Linux or macOS use `ping -c 4 TARGET`.
+
+1. Loopback: `127.0.0.1`
+2. Your laptop's own active Wi-Fi IPv4 address (find it using `ipconfig`)
+3. Your active Wi-Fi default gateway (find it using `ipconfig`)
+4. Hostname: `example.com`
+5. Documentation-only test address: `192.0.2.1`
+
+**Required format:** Put the exact command on a line immediately above its complete output. Label each test clearly. Do not replace the output with only Pass/Fail; retain packet counts, loss and response details.
+
+Example structure (placeholders only — replace with your own commands and outputs):
+
+```text
+Scenario: Shreeji Pharmacy — billing PC (fictional)
+Network: Home Wi-Fi
+Date/time:
+
+Test 1 — Loopback
+Command: ping -n 4 127.0.0.1
+[Paste actual command output here]
+
+Test 2 — Laptop's own Wi-Fi IPv4 address
+Command: ping -n 4 <your-own-wifi-ip>
+[Paste actual command output here]
+
+Test 3 — Default gateway
+Command: ping -n 4 <your-default-gateway>
+[Paste actual command output here]
+
+Test 4 — Hostname
+Command: ping -n 4 example.com
+[Paste actual command output here]
+
+Test 5 — Documentation-only address
+Command: ping -n 4 192.0.2.1
+[Paste actual command output here]
+
+Summary:
+- Loopback:
+- Own IP:
+- Gateway:
+- example.com:
+- 192.0.2.1:
+Notes:
+```
+
+Do not guess your own IP or gateway. Use the values belonging to the active Wi-Fi adapter, not a disconnected adapter, VPN or virtual interface. The hostname ping tests both name resolution and ICMP reachability; if it fails, use Task 2's `nslookup` and note that ping alone cannot distinguish DNS failure from ICMP filtering.
+
+#### Task 2 — Troubleshoot the phone-hotspot internet fault
+
+Create `pharmacy_fault_log.txt`.
+
+1. Connect your laptop to your own phone's hotspot. Confirm the active Wi-Fi adapter and record its default gateway using `ipconfig`.
+2. On your phone, switch **mobile data off**. Leave the hotspot enabled so the laptop remains connected to the phone's local hotspot network.
+3. On the laptop, run a four-packet ping to the hotspot default gateway. Save the exact command and output. This is expected to succeed if the local hotspot path is working.
+4. Run a four-packet ping to `example.com` and save the exact command and output. It is expected to fail when the phone has no upstream mobile internet, but record the actual result.
+5. Run `nslookup example.com` and save the command and complete output. Record whether a DNS server responds and whether an address is returned. DNS may behave differently depending on phone and operating-system caching.
+6. Turn mobile data back on. Wait for the phone to regain internet connectivity.
+7. Run `ping -n 4 example.com` again and append the command and output. If it does not succeed, record that result and investigate only after the required evidence is captured.
+
+Suggested log structure:
+
+```text
+Scenario: Shreeji Pharmacy — billing PC (fictional)
+Network: Phone hotspot
+
+Phase A — Mobile data OFF
+Laptop IPv4 address:
+Hotspot default gateway:
+Phone hotspot remained enabled: Yes / No
+Phone mobile data: Off
+
+Gateway test
+Command: ping -n 4 <hotspot-default-gateway>
+[Paste actual output]
+
+Internet hostname test
+Command: ping -n 4 example.com
+[Paste actual output]
+
+DNS lookup
+Command: nslookup example.com
+[Paste actual output]
+
+Phase B — Mobile data restored
+Phone mobile data: On
+
+Internet hostname retest
+Command: ping -n 4 example.com
+[Paste actual output]
+
+Findings:
+- Could the laptop reach the local hotspot gateway?
+- Did the hostname resolve while mobile data was off?
+- Did internet connectivity return after mobile data was restored?
+- Any unexpected behaviour or limitations:
+```
+
+**Important:** Do not touch the home router. If switching mobile data off also disables the hotspot on your phone, record that behaviour and stop; do not change unrelated settings to force the scenario.
+
+#### Task 3 — Compare the network paths
+
+Create `pharmacy_path_compare.txt`.
+
+**A. Home Wi-Fi**
+1. Connect the laptop to home Wi-Fi.
+2. Run `ipconfig` and record the default gateway for the active Wi-Fi adapter.
+3. Run `tracert -d example.com` on Windows. On Linux/macOS, run `traceroute -n example.com`.
+4. Save the exact command and complete output.
+
+**B. Phone hotspot**
+1. Connect the laptop to your phone hotspot and ensure mobile data is on.
+2. Run `ipconfig` again and record the default gateway for the active hotspot Wi-Fi adapter.
+3. Run the same path-trace command and save its complete output.
+
+For each network, compare the first responding hop with the default gateway recorded for that same network. The assignment expects the first hop to be the gateway, but some gateways do not answer traceroute probes; if the first visible hop differs or the first hop times out, record it honestly and explain that the gateway may filter TTL-expired responses. Do not edit the output or claim a match that is not shown. The `-d` / `-n` option disables hostname lookups so the trace displays numeric addresses.
+
+Suggested report structure:
+
+```text
+Scenario: Shreeji Pharmacy — billing PC (fictional)
+
+Home Wi-Fi
+Default gateway from ipconfig:
+Command: tracert -d example.com
+[Paste complete output]
+
+Phone hotspot
+Default gateway from ipconfig:
+Command: tracert -d example.com
+[Paste complete output]
+
+Comparison
+Home Wi-Fi first responding hop:
+Home Wi-Fi first hop equals recorded gateway: Yes / No / Unable to confirm
+
+Hotspot first responding hop:
+Hotspot first hop equals recorded gateway: Yes / No / Unable to confirm
+
+Differences observed:
+Timeouts or filtered hops:
+Conclusion:
+```
+
+#### Submission checklist
+
+Submit these three files:
+
+- [ ] `pharmacy_ping_ladder.txt`
+- [ ] `pharmacy_fault_log.txt`
+- [ ] `pharmacy_path_compare.txt`
+
+**Review standard:** The report must contain the actual commands and outputs, the mobile-data-off and mobile-data-restored observations, and both path traces. Do not fabricate expected successes or failures. A result that differs from the expected behaviour is useful troubleshooting evidence when clearly documented.
+
+
 ---
 
 ## Interview questions and model answers
