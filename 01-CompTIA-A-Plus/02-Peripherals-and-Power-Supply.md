@@ -350,6 +350,140 @@ If the Camera app does not show an error while the webcam is disabled, record th
 
 ---
 
+## Day 4: Connecting and Testing Peripherals
+
+**Practical:** 1 hour  
+**Scenario:** Hotel Saurashtra Residency, Rajkot (fictional)
+
+### Learning objectives
+
+Practise adding and testing a Windows printer, diagnosing a webcam permission problem, and investigating USB peripheral power-management settings. Verify each change with command output and a real functional test.
+
+### Practical assignments
+
+Use your own Windows 11 PC or laptop. Run administrator commands only when required, and record actual output. Do not install third-party drivers or claim a test succeeded unless you verified it.
+
+#### 1. Add and test a front-desk PDF printer
+
+Create a printer named **`FRONTDESK_BILLS`** for the fictional hotel using the built-in Microsoft Print to PDF driver. Open **PowerShell as Administrator** and run:
+
+```powershell
+Add-Printer -Name "FRONTDESK_BILLS" -DriverName "Microsoft Print To PDF" -PortName "PORTPROMPT:"
+```
+
+If Windows reports that the driver name or port is unavailable, inspect the locally installed printer drivers and ports with `Get-PrinterDriver` and `Get-PrinterPort`. Use the exact built-in driver/port names present on your PC; do not download a driver. Do not create a duplicate if the printer already exists—inspect it first.
+
+1. Open **Settings > Bluetooth & devices > Printers & scanners** and turn off **Let Windows manage my default printer** (wording may vary).
+2. Set **FRONTDESK_BILLS** as the default printer. You can use the classic PrintUI command:
+
+```powershell
+rundll32 printui.dll,PrintUIEntry /y /n "FRONTDESK_BILLS"
+```
+
+3. Verify the default printer:
+
+```powershell
+Get-CimInstance Win32_Printer | Where-Object Default | Select-Object Name
+```
+
+4. Create a three-line fictional guest bill in Notepad for **Room 204**. Do not use real guest information. Print it to **FRONTDESK_BILLS** and save the PDF as **`guest_bill_204.pdf`**.
+5. Open the PDF and confirm the text and room number are readable. Record the driver, port, printer status, default-printer result and print-test outcome in **`frontdesk_proof.txt`** (the final combined proof is completed in Task 4).
+
+**Constraint:** Use only the driver already installed with Windows. Do not download or install any driver from the internet.
+
+#### 2. Diagnose a webcam permission fault
+
+Create **`camera_blocked.png`** and **`camera_ok.jpg`** for the fictional hotel front desk.
+
+1. Open **Settings > Privacy & security > Camera**.
+2. Note the original Camera access and app-access settings before changing them. Turn **Camera access** off (Windows may show slightly different wording).
+3. Open the Windows **Camera** app and observe the result. Capture the actual failure or blocked-access message as **`camera_blocked.png`**. Do not manufacture an error screenshot if the app behaves differently.
+4. Return to the Camera privacy settings and turn Camera access back on. Also confirm that **Let apps access your camera** and the Camera app's own permission are enabled where those controls are available.
+5. Reopen the Camera app, take a photo of a plain wall or another non-sensitive subject, and save it as **`camera_ok.jpg`**. Open the image to confirm it is valid.
+6. Record the original setting, the blocked test, the restored settings and the successful/unsuccessful photo test in your session notes.
+
+**Windows 10 note:** The setting is generally labelled **Allow apps to access your camera**. Menu names vary by Windows version.
+
+**Privacy:** Do not include faces, private notifications or personal information in the screenshot/photo. Restore the original privacy configuration if it was more restrictive than the working setting, and document any limitation.
+
+#### 3. Test USB selective suspend on AC power only
+
+This exercise changes the USB selective-suspend setting for the active power plan while the PC is connected to AC power. **Do not change the battery (DC) setting.**
+
+1. Before changing anything, record the current USB settings:
+
+```powershell
+powercfg /query SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226
+```
+
+2. In the output, identify the **Current AC Power Setting Index** and **Current DC Power Setting Index**. Save the original values in your private notes so you can restore the AC setting later. Do not proceed if you cannot identify the AC/DC values.
+3. Disable USB selective suspend for AC power only:
+
+```powershell
+powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0
+powercfg /setactive SCHEME_CURRENT
+```
+
+4. Save the query output as **`usb_suspend_proof.txt`**:
+
+```powershell
+powercfg /query SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3
+```
+
+5. Confirm that the USB selective-suspend **AC** index is `0x00000000`. Check that the **DC** index still matches the original value. Record both values in your proof file.
+6. With the PC on AC power, test the peripheral that was disconnecting (for example, a webcam or USB mouse) and record whether the issue changes. A single successful test does not prove the setting is the only cause.
+
+**Restore after testing:** To avoid leaving a power-management change in place unnecessarily, restore the original AC index you recorded in Step 2 using the same `powercfg /setacvalueindex` command with that original value, then run `powercfg /setactive SCHEME_CURRENT` and query again to verify restoration. Keep the proof showing the test value of zero and add a separate note with the restored value. Leave the DC setting untouched throughout.
+
+#### 4. Capture final front-desk proof and remove the temporary printer
+
+Before removing the temporary printer, run these commands in PowerShell and save all output in **`frontdesk_proof.txt`**:
+
+```powershell
+Get-Printer -Name FRONTDESK_BILLS | Format-List Name,DriverName,PortName,PrinterStatus
+
+Get-CimInstance Win32_Printer | Where-Object Default | Select-Object Name
+
+Get-PnpDevice -Class Camera -PresentOnly
+```
+
+The default-printer query must show **FRONTDESK_BILLS** at this point. If it does not, resolve the default-printer selection and capture the correct output before continuing. The camera query should reflect the actual device status; it does not by itself prove that the Camera app can capture an image.
+
+After saving and checking the proof, remove only the temporary printer created for this exercise:
+
+```powershell
+Remove-Printer -Name "FRONTDESK_BILLS"
+```
+
+Verify that the temporary printer is gone:
+
+```powershell
+Get-Printer -Name "FRONTDESK_BILLS" -ErrorAction SilentlyContinue
+```
+
+If you had a different default printer before the exercise, verify that Windows has returned to an appropriate default and set it back if necessary. Do not remove any other printer.
+
+### Submission checklist
+
+- [ ] `guest_bill_204.pdf` — three-line fictional Room 204 bill printed through the temporary PDF printer.
+- [ ] `camera_blocked.png` — genuine screenshot of the permission-blocked Camera app behaviour.
+- [ ] `camera_ok.jpg` — genuine photo captured after camera access was restored.
+- [ ] `usb_suspend_proof.txt` — query showing AC index zero, unchanged DC index, test observation and restored AC value.
+- [ ] `frontdesk_proof.txt` — printer details, default-printer output showing FRONTDESK_BILLS, camera device output and removal verification.
+
+### Safety and evidence rules
+
+- Do not download drivers or install software from the internet for this task.
+- Record the original default printer and restore it after the temporary printer is removed.
+- Save the default-printer proof before removing **FRONTDESK_BILLS**.
+- Change USB selective suspend on AC power only; do not alter the DC/battery value.
+- Record the original AC setting and restore it after the test.
+- Restore camera access to its original privacy state after testing; document any setting that must remain enabled for the functional test.
+- Use fictional guest information only and redact private details from public evidence.
+- This section documents the assignment only. It does not mean the practical work has been completed.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is a peripheral device? Give two examples commonly used with a desktop computer.
