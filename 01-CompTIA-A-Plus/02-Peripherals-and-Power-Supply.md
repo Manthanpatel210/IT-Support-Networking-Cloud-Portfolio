@@ -13,6 +13,97 @@
 
 ---
 
+## Day 1: Overview of Peripherals
+
+**Theory:** 1 hour  
+**Scenario:** Shree Krishna Medical Store, Maninagar (fictional)
+
+### Learning objectives
+
+Understand the purpose of common computer peripherals, including keyboards, mice, displays, webcams, headsets, printers and scanners. Identify common connection interfaces such as USB-A, USB-C, HDMI, 3.5 mm audio, Bluetooth and Wi-Fi. Distinguish input, output and imaging devices.
+
+### Practical assignments
+
+Complete the following tasks using your own Windows 11 PC or laptop and equipment you are authorised to use. Record actual observations only; do not invent devices, interfaces, scan results or command output.
+
+#### 1. Create a peripheral inventory
+
+Create **`medical_store_peripherals.csv`** for the fictional Shree Krishna Medical Store. Inventory at least four peripherals physically present and attached to your own PC or laptop, for example a keyboard, mouse, display, webcam, headset or printer.
+
+Use these exact CSV columns:
+
+```csv
+device_name,interface,type
+```
+
+- **device_name:** Use the device name shown in Device Manager where available.
+- **interface:** Record the actual connection, such as USB-A, USB-C, HDMI, 3.5 mm, Bluetooth or Wi-Fi.
+- **type:** Classify each device as input, output or imaging.
+- In Windows, open **Device Manager > View > Devices by connection** to inspect the device connection tree. Confirm the physical connection from the cable, device specifications or system documentation where the exact connector is not shown.
+- List only devices that are physically present and connected. Do not add hypothetical store equipment to the inventory.
+
+#### 2. Test the webcam
+
+Use the Windows **Camera** app to:
+
+1. Take one photo of a plain wall and save it as **`cam_photo.jpg`**.
+2. Record a 10-second video of the same plain wall and save it as **`cam_clip.mp4`**.
+3. Save the output of this PowerShell command as **`cam_driver.txt`**:
+
+```powershell
+Get-PnpDevice -Class Camera -PresentOnly | Format-List FriendlyName,Status,InstanceId
+```
+
+If the Camera class returns no device, try:
+
+```powershell
+Get-PnpDevice -Class Image -PresentOnly | Format-List FriendlyName,Status,InstanceId
+```
+
+**Privacy:** Keep faces and other people out of the photo and video. Before publishing `cam_driver.txt` in a public repository, review and redact any serial numbers or unique hardware identifiers in `InstanceId`. Do not claim the webcam works unless you have successfully captured and checked both files.
+
+#### 3. Test Microsoft Print to PDF
+
+In Windows, open **Settings > Bluetooth & devices > Printers & scanners**, select **Microsoft Print to PDF**, and open its available printer properties/options. If the virtual printer exposes **Print Test Page**, use it and save the resulting document as **`test_page.pdf`**.
+
+Then run this PowerShell command and save its output as **`printer_info.txt`**:
+
+```powershell
+Get-Printer -Name "Microsoft Print to PDF" | Format-List Name,DriverName,PortName,PrinterStatus
+```
+
+Microsoft Print to PDF is a virtual printer: it creates a PDF file rather than printing on paper. If Windows does not offer a test-page option for this virtual printer, do not invent a result or substitute a physical printer without recording the difference. Instead, create a simple one-page test document and print it to Microsoft Print to PDF, saving the output as `test_page.pdf`; note in your report that you used a document-print test.
+
+#### 4. Scan a fictional invoice at two resolutions
+
+Create a one-page fictional invoice titled **“Shree Krishna Medical Store - Invoice 001”**. Use a scanner you own or an authorised scanner at the TOPS lab.
+
+- Scan the invoice at **150 dpi** and save it as **`invoice_150.jpg`**.
+- Scan the same invoice at **300 dpi** and save it as **`invoice_300.jpg`**.
+- Compare both files in File Explorer and record their file sizes. The 300 dpi file will often be larger, but actual file size also depends on image content, colour mode, compression and scanner settings.
+- Use the scanner's own utility or Windows Fax and Scan, where supported.
+
+**Privacy:** Scan only the fictional invoice you created. Never scan an identity card, passport, real customer record or real bill. If you do not have access to a scanner, arrange an authorised TOPS lab session; do not create simulated scans and present them as real scanner output.
+
+### Submission checklist
+
+Your session folder should contain these eight deliverables:
+
+- [ ] `medical_store_peripherals.csv`
+- [ ] `cam_photo.jpg`
+- [ ] `cam_clip.mp4`
+- [ ] `cam_driver.txt`
+- [ ] `test_page.pdf`
+- [ ] `printer_info.txt`
+- [ ] `invoice_150.jpg`
+- [ ] `invoice_300.jpg`
+
+After checking that all eight files are present and open correctly, place them in **`peripherals_overview_pack.zip`** for submission. Keep an unredacted copy of any diagnostic output private; upload only a reviewed, privacy-safe version to a public GitHub repository.
+
+**Evidence rule:** This section documents the assignment only. Mark practical work as complete only after the files have actually been created and checked.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is a peripheral device? Give two examples commonly used with a desktop computer.
