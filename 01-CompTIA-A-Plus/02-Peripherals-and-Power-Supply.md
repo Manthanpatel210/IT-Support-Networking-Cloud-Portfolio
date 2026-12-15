@@ -104,6 +104,126 @@ After checking that all eight files are present and open correctly, place them i
 
 ---
 
+## Day 2: Power Supply Systems
+
+**Theory:** 30 minutes  
+**Practical:** 30 minutes  
+**Scenario:** Dr. Patel's Dental Clinic, Satellite, Ahmedabad (fictional)
+
+### Learning objectives
+
+Understand the basics of a computer's switched-mode power supply (SMPS/PSU) and an uninterruptible power supply (UPS). Identify common internal desktop power connectors and understand how battery health and safe-shutdown settings affect laptop power management.
+
+### Practical assignments
+
+Complete the tasks using your own laptop and, only where authorised, a TOPS lab desktop. Record actual label values and command output. Do not estimate or invent hardware details.
+
+#### 1. Create a laptop power profile
+
+Create **`laptop_power_profile.txt`** for the fictional clinic. Record the following information from your own laptop:
+
+- Charger label: input voltage range, output voltage (V), output current (A) and rated output power (W).
+- Calculate charger output power using **watts = output volts × output amps**. If the charger lists multiple output profiles, record each profile and identify which one applies to your laptop; do not add the profiles together.
+- Battery design capacity and full charge capacity from a Windows battery report.
+- Calculate battery wear percentage:
+
+\[
+\text{Wear \%} = \frac{\text{Design capacity} - \text{Full charge capacity}}{\text{Design capacity}} \times 100
+\]
+
+Generate the report in PowerShell or Command Prompt:
+
+```powershell
+powercfg /batteryreport /output battery_report.html
+```
+
+Open `battery_report.html` and find **DESIGN CAPACITY** and **FULL CHARGE CAPACITY** in the battery information section. Use the same units (normally mWh) for both values. If the report does not contain these values, record them as unavailable rather than guessing.
+
+**Laptop requirement:** This task requires a laptop. If you only have a desktop, use an authorised TOPS lab laptop. Do not publish battery report details that reveal personal usage history; record only the required capacity values in your text file.
+
+#### 2. Build a labelled desktop PSU connector map
+
+Create **`psu_connector_map.pdf`** using photos of your own desktop or an authorised TOPS lab desktop.
+
+Before taking photos, shut the desktop down fully, switch off and unplug the mains power cord, and follow the lab's supervision and equipment-handling rules. Only open the computer case if you are authorised and competent to do so. Never open the PSU housing itself.
+
+In the PDF:
+
+- Label the **24-pin ATX** motherboard power connector, if present.
+- Label the **CPU 4+4-pin (EPS)** power connector, if present.
+- Label **SATA power** connectors, if present.
+- Label **PCIe power** connectors, if present.
+- For each connector actually visible, state what component it powers.
+- Include the wattage printed on the PSU's external rating label.
+
+Use clear photos and arrows/callouts. If a connector is absent or not visible, state **not present / not visible**; do not draw it as if it were installed. Photograph the PSU's outside label and cables only.
+
+**Electrical safety:** Never open the PSU enclosure. Internal capacitors can retain dangerous voltages, and mains voltage can cause fatal injury. Do not touch exposed circuitry or attempt live testing. If you are not authorised to open the desktop case, ask the lab supervisor to provide safe photographs or demonstrate the connectors.
+
+#### 3. Review and test a battery shutdown policy
+
+This task changes Windows power-plan settings. First record the existing values so that you can restore them exactly after the exercise. Run the following in an elevated PowerShell or Command Prompt window while the laptop is connected to its battery-capable power plan:
+
+```powershell
+powercfg /query SCHEME_CURRENT SUB_BATTERY
+```
+
+Save the original query output privately before making changes. Then, if your laptop and organisation policy permit, set the low-battery threshold to 20% and critical-battery threshold to 7%, with the critical action set to shutdown:
+
+```powershell
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATLEVELLOW 20
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATLEVELCRIT 7
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATACTIONCRIT 3
+powercfg /setactive SCHEME_CURRENT
+powercfg /query SCHEME_CURRENT SUB_BATTERY
+```
+
+Save the final query output as **`ups_policy_proof.txt`**. Windows may display the values in hexadecimal; for example, decimal 20 is shown as `0x00000014`.
+
+**Important clarification:** Setting `BATLEVELLOW` changes the low-battery threshold; it does not by itself guarantee a visible warning notification. The low-battery action and notification behaviour can depend on the existing power-plan settings and Windows configuration. Inspect the full query output and record what is actually configured. Do not change additional actions unless the task specifically requires it.
+
+**Restore the original settings:** After capturing the proof, use the original values recorded in your first query to restore the DC (battery) values for `BATLEVELLOW`, `BATLEVELCRIT` and `BATACTIONCRIT`, then run `powercfg /setactive SCHEME_CURRENT` and query again to verify restoration. If a value was not available or you are unsure how to restore it, stop and ask for help rather than guessing. Do not perform a forced battery-drain test; verify the configuration from the query output only. Keep the original proof private and redact device/account details before any public upload.
+
+#### 4. Calculate a suitable UPS size
+
+Create **`ups_sizing.txt`** for Dr. Patel's reception. Read the wattage labels for:
+
+- Your laptop charger or desktop PC.
+- One monitor.
+- One Wi-Fi router.
+
+Use only equipment labels or official manufacturer specifications for the exact models. Record the source and units for each value. Do not open any device.
+
+Calculate:
+
+1. **Total load (W)** = PC/laptop power value + monitor power value + router power value.
+2. **Base VA estimate** = total watts ÷ 0.6.
+3. **VA with 25% headroom** = base VA estimate × 1.25.
+4. Select the next available size from **600, 850, 1000 or 1500 VA** that is equal to or greater than the headroom-adjusted estimate.
+
+Show each input, formula and calculation in the text file. If a label gives amps or volts rather than watts, do not multiply mains input volts by output amps blindly; use the device's rated input power in watts or a reliable manufacturer specification. The 0.6 power factor is the exercise's sizing assumption, not a universal value for every UPS. Also check the UPS's watt rating: a VA rating alone does not guarantee it can support the calculated watt load.
+
+### Submission checklist
+
+Submit these four deliverables:
+
+- [ ] `laptop_power_profile.txt`
+- [ ] `psu_connector_map.pdf`
+- [ ] `ups_policy_proof.txt`
+- [ ] `ups_sizing.txt`
+
+### Safety and evidence rules
+
+- Read equipment labels only; never open a PSU or UPS enclosure.
+- Never work inside a powered desktop. Mains cord must be removed before an authorised case inspection.
+- Do not force connectors, disconnect live equipment or probe electrical contacts.
+- Record actual battery and charger values; never invent missing readings.
+- Record original Windows battery power-plan values before changing them and restore them after capturing proof.
+- Do not deliberately drain the battery to test shutdown behaviour.
+- This is an assignment, not evidence that the practical work has been completed.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is a peripheral device? Give two examples commonly used with a desktop computer.
