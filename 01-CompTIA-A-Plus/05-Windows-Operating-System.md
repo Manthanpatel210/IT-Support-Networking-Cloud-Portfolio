@@ -3,6 +3,180 @@
 **Study guide:** 25 interview questions with model answers  
 **Learning status:** Study guide added; learning in progress
 
+## Day 5: Operating System Information and Settings
+
+**Topic:** Operating system information, Windows, Linux and macOS  
+**Practical:** System information collection and safe OS settings adjustment  
+**Scenario:** Kalpana Cyber Cafe, Surat (fictional)
+
+### Learning objectives
+
+Collect basic system information from Windows, Linux and macOS; identify firmware boot mode and Secure Boot state; and practise changing selected Windows regional and power settings while recording and restoring the original configuration.
+
+### Practical assignments
+
+Use your own Windows PC for Tasks 1 and 4. Use your own or an authorised TOPS lab Linux PC for Task 2. Use a Mac owned by you or your family, or an authorised TOPS lab Mac, for Task 3. These information-gathering commands are intended to be read-only. Do not install an operating system or software as part of this exercise.
+
+#### 1. Capture Windows system information
+
+Create **`win_systeminfo.txt`** and **`win_msinfo.txt`** for the fictional Kalpana Cyber Cafe.
+
+1. Open Command Prompt and run:
+
+```cmd
+systeminfo > win_systeminfo.txt
+```
+
+2. Open **System Information** by running `msinfo32`.
+3. In **System Summary**, locate **BIOS Mode** and **Secure Boot State**. Record the exact values shown (for example, UEFI/Legacy and On/Off/Unsupported) as the **first two lines** of `win_msinfo.txt`, followed by the report.
+4. Generate the report from Command Prompt:
+
+```cmd
+msinfo32 /report win_msinfo.txt
+```
+
+Because the report command writes to the target file, generate the report first and then insert the two labelled values at the top. Wait for the report to finish; it may take a minute.
+5. Open both files and confirm they contain the expected information. Replace your actual computer name with **LABPC** and your username with **student** wherever either appears. Review the rest of the report for personal details before publishing.
+
+Example first two lines (replace the example values with your actual results):
+
+```text
+BIOS Mode: [actual value]
+Secure Boot State: [actual value]
+```
+
+Do not assume Secure Boot is enabled just because the PC uses UEFI. Record what System Information actually reports. If the field is unavailable, state that rather than guessing.
+
+#### 2. Capture Linux system information
+
+On your own Linux PC or an authorised TOPS lab Linux PC, create **`linux_os_report.txt`**. Run each command and place its command line followed by its actual output in the file:
+
+```bash
+cat /etc/os-release
+uname -r
+lscpu
+free -h
+lsblk
+ip -br addr
+```
+
+The commands report distribution/release information, kernel version, CPU details, memory, block devices and network interface addresses. They are intended for inspection and do not install or change software.
+
+**Constraints and privacy:**
+- Run these read-only commands only. Do not install Linux or packages on your own PC for this task.
+- If you do not have Linux access, book a TOPS lab slot.
+- Review the output before publishing. Redact usernames, internal IP addresses, MAC addresses, disk identifiers, mount paths or other information that could expose private systems.
+- Do not invent output. If a command is unavailable in the lab environment, record that fact and ask the supervisor.
+
+#### 3. Create a macOS information sheet
+
+On a Mac owned by you or your family, or an authorised TOPS lab Mac, open **Terminal** and run:
+
+```bash
+sw_vers
+system_profiler SPSoftwareDataType SPHardwareDataType
+```
+
+Save the command lines and actual output in **`macos_info_sheet.txt`**. Review the output and replace the Mac serial number and username with **REDACTED** before submission.
+
+If no Mac is available, use Apple's free online macOS User Guide to create the same information sheet from documented information. Clearly mark every line **documented, not tested** and cite the Apple guide page/title used. Do not present researched specifications as command output or as a hands-on test.
+
+**Important constraint:** Never install macOS on non-Apple hardware or in a virtual machine for this exercise. Do not use someone else's Mac without permission.
+
+#### 4. Adjust and restore three Windows settings
+
+Create **`os_settings_proof.txt`**. This task changes your Windows user culture and AC power-plan idle settings. Record the original values first, make the requested changes, verify them, then restore the original configuration.
+
+**A. Record original settings**
+
+Open PowerShell. Record the current user culture:
+
+```powershell
+Get-Culture
+```
+
+Note the culture name (for example, `en-US`) so you can restore it exactly. Then record the current power-plan settings:
+
+```powershell
+powercfg /query SCHEME_CURRENT SUB_VIDEO VIDEOIDLE
+powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE
+```
+
+Record both the **AC** and **DC** values shown for each setting. Do not proceed if you cannot identify the original values. Save the before-values in `os_settings_proof.txt`.
+
+**B. Set the requested cyber-cafe baseline**
+
+Set the current user's culture to English (India):
+
+```powershell
+Set-Culture en-IN
+```
+
+This changes regional formatting for the current user; it does not change the Windows display language or keyboard layout. Open a **new PowerShell window** and verify:
+
+```powershell
+Get-Culture
+```
+
+Set the display to turn off after 10 minutes on AC power and the computer to sleep after 30 minutes on AC power:
+
+```powershell
+powercfg /setacvalueindex SCHEME_CURRENT SUB_VIDEO VIDEOIDLE 600
+powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 1800
+powercfg /setactive SCHEME_CURRENT
+```
+
+Verify both settings:
+
+```powershell
+powercfg /query SCHEME_CURRENT SUB_VIDEO VIDEOIDLE
+powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE
+```
+
+Record the after-values in `os_settings_proof.txt`. Confirm the AC values correspond to 600 seconds (10 minutes) and 1800 seconds (30 minutes). Confirm the DC/battery values remain unchanged.
+
+**C. Restore your original settings**
+
+Restore the original user culture using the exact culture name recorded in Step A, for example:
+
+```powershell
+Set-Culture en-US
+```
+
+Replace `en-US` with your actual original value. Open a new PowerShell window and verify with `Get-Culture`.
+
+Restore the original **AC** values for both `VIDEOIDLE` and `STANDBYIDLE` using the same `powercfg /setacvalueindex` commands and the original numeric values you recorded. Then run:
+
+```powershell
+powercfg /setactive SCHEME_CURRENT
+powercfg /query SCHEME_CURRENT SUB_VIDEO VIDEOIDLE
+powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE
+```
+
+Record the restored values in `os_settings_proof.txt`. Do not change the DC/battery values at any point. If your PC is managed by an organisation and policy blocks a change, do not bypass the policy; record the restriction and ask the administrator.
+
+### Submission checklist
+
+- [ ] `win_systeminfo.txt` — Windows `systeminfo` output with computer name/user details replaced as instructed.
+- [ ] `win_msinfo.txt` — System Information report with BIOS Mode and Secure Boot State as the first two lines.
+- [ ] `linux_os_report.txt` — six Linux commands, each followed by actual output, or a documented lab-access limitation.
+- [ ] `macos_info_sheet.txt` — actual Mac command output with serial/username redacted, or clearly labelled documented-not-tested research.
+- [ ] `os_settings_proof.txt` — original values, requested test values and verified restored values for culture and power settings.
+
+### Safety, privacy and accuracy rules
+
+- Do not install Windows, Linux or macOS as part of this assignment.
+- Do not install software or packages on your own PC to obtain Linux output.
+- Never install macOS on non-Apple hardware or in a VM.
+- Record actual values; never invent BIOS mode, Secure Boot state, hardware details or command output.
+- Replace the Windows computer name and username with the requested placeholders, and redact Mac serial number/username.
+- Linux network and storage output may expose private details; review and redact before public upload.
+- Record original culture and power settings before changing them, and restore them after testing.
+- Change only AC power-plan values; leave battery/DC values unchanged.
+- This section documents the assignment only. It does not mean the practical work has been completed.
+
+---
+
 ## 1. What is an operating system, and what does Windows do?
 An operating system manages computer hardware and provides services for applications and users. Windows manages CPU, memory, storage, devices, files, networking, and accounts, while providing a graphical interface and administration tools.
 
