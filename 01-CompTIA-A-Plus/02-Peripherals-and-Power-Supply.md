@@ -224,6 +224,132 @@ Submit these four deliverables:
 
 ---
 
+## Day 3: Peripheral Troubleshooting
+
+**Theory:** 30 minutes  
+**Practical:** 30 minutes  
+**Scenario:** Sai Coaching Classes, Vadodara (fictional)
+
+### Learning objectives
+
+Recognise common peripheral faults and follow a safe, evidence-based troubleshooting process. Practise diagnosing a Windows print spooler problem, managing a print queue and checking whether a webcam is detected and working.
+
+### Practical assignments
+
+Use your own Windows 11 PC or laptop and only devices you are authorised to troubleshoot. These exercises deliberately change service/device state. Save actual command output and observations; do not invent successful results. Complete the tasks in order and restore normal operation at the end.
+
+#### 1. Reproduce and resolve a printer-not-printing fault
+
+Create **`spooler_fault_log.txt`** for the fictional Sai Coaching Classes. This exercise deliberately stops the Windows Print Spooler service, so do it only on your own PC when no one else is relying on its printing service.
+
+1. Open **PowerShell as Administrator**.
+2. Record the initial service status:
+
+```powershell
+Get-Service Spooler
+```
+
+3. Stop the Print Spooler:
+
+```powershell
+Stop-Service Spooler
+Get-Service Spooler
+```
+
+4. Create a small plain-text Notepad document named **`fee_receipt_001.txt`**. Attempt to print it using **Microsoft Print to PDF**. Record what happened. With the spooler stopped, Windows will normally be unable to process the print job; record the actual message or behaviour rather than assuming a particular error.
+5. Start the service again and verify its status:
+
+```powershell
+Start-Service Spooler
+Get-Service Spooler
+```
+
+6. Retry printing the same Notepad file to **Microsoft Print to PDF**. Complete the PDF save prompt if shown, and verify that the PDF was created and opens.
+7. Put the commands, the output of `Get-Service Spooler` before/during/after the fault, the observed failed attempt and the successful retry into **`spooler_fault_log.txt`**. Include the date and note whether the spooler returned to the **Running** state.
+
+**Linux equivalent (study hint only):** On a Linux system using CUPS, the corresponding service commands are:
+
+```bash
+sudo systemctl stop cups
+systemctl status cups
+sudo systemctl start cups
+systemctl status cups
+```
+
+Do not run Windows PowerShell commands on Linux or assume every distribution uses the same service name.
+
+#### 2. Pause, inspect and clear a print queue
+
+Create **`print_queue_log.txt`**. The goal is to observe three queued jobs and remove them without restarting the spooler or the PC.
+
+1. Open **Settings > Bluetooth & devices > Printers & scanners > Microsoft Print to PDF > Open print queue** (wording may vary).
+2. In the queue window, use the **Printer** menu and select **Pause Printing**. Confirm that the queue indicates it is paused.
+3. Create three separate small Notepad files named **`fee_receipt_002.txt`**, **`fee_receipt_003.txt`** and **`fee_receipt_004.txt`**. Submit each to Microsoft Print to PDF while the queue is paused. If a PDF save prompt appears, record what happened; do not claim a job is queued unless it is actually visible in the queue.
+4. In PowerShell, inspect the jobs:
+
+```powershell
+Get-PrintJob -PrinterName "Microsoft Print to PDF"
+```
+
+Record the actual job IDs, document names and statuses in **`print_queue_log.txt`**. If three jobs do not remain queued, record the limitation. Microsoft Print to PDF is a virtual printer and may process or prompt for output differently from a physical printer; if it will not hold jobs while paused, do not fabricate three queued jobs. You may ask a supervisor to demonstrate the queue exercise on an authorised physical printer, documenting the printer used and the difference from the assigned virtual printer.
+
+5. Remove only the jobs created for this exercise. Use the actual IDs returned by `Get-PrintJob`; do not assume an ID is always `1`. For example:
+
+```powershell
+Remove-PrintJob -PrinterName "Microsoft Print to PDF" -ID 1
+```
+
+Replace `1` with each actual job ID that you have verified belongs to this exercise. Re-run `Get-PrintJob` and record the result.
+6. In the queue window, clear **Pause Printing** (resume the queue). Check the queue again and record whether it is empty.
+
+**Important constraint:** Do not restart the Print Spooler service or restart the PC during this task. Do not delete jobs belonging to another user or unrelated work. If the queue contains unrelated jobs, stop and ask before changing them.
+
+#### 3. Diagnose and restore a webcam
+
+Create **`camera_fault_log.txt`**, **`camera_error.png`** and **`camera_fixed.jpg`**. Only disable the webcam. Never disable the keyboard, mouse, touchpad or any other device.
+
+1. Before changing anything, open **PowerShell as Administrator** and record the camera devices:
+
+```powershell
+Get-PnpDevice -Class Camera
+```
+
+Save the output in **`camera_fault_log.txt`** under a heading such as **Before disabling**. Identify the exact webcam by its friendly name. If more than one camera is listed, make sure you can distinguish the webcam you intend to test.
+2. Open **Device Manager** with administrator permission. Expand **Cameras** (or the category in which the webcam appears), right-click only the identified webcam and choose **Disable device**. Confirm the prompt only after checking the device name. Do not disable other devices.
+3. Open the Windows **Camera** app and record the error or behaviour. Capture a screenshot and save it as **`camera_error.png`**. Do not include private information or other people's faces in the screenshot.
+4. Return to Device Manager, right-click the same webcam and choose **Enable device**.
+5. Run the device query again and record the output under **After enabling**:
+
+```powershell
+Get-PnpDevice -Class Camera
+```
+
+6. Open the Camera app and take a photo of a plain wall or another non-sensitive subject. Save it as **`camera_fixed.jpg`** and open it to confirm it is a valid image.
+7. Run `Get-PnpDevice -Class Camera` once more and record the output under **After functional test** in **`camera_fault_log.txt`**. Note whether the webcam status returned to normal and whether the Camera app successfully captured the photo.
+
+If the Camera app does not show an error while the webcam is disabled, record the actual behaviour and any error code shown; do not manufacture an error screenshot. If the webcam is not listed under the Camera class, stop and ask for help identifying the correct device category rather than disabling an uncertain device. Some laptops have a physical camera shutter or privacy key; check it if the camera does not work after re-enabling.
+
+### Submission checklist
+
+- [ ] `spooler_fault_log.txt` — service status and printer test before/during/after the fault.
+- [ ] `print_queue_log.txt` — pause, job inspection, removal and final queue status.
+- [ ] `camera_fault_log.txt` — webcam query output before, during and after the test.
+- [ ] `camera_error.png` — genuine screenshot of the observed Camera app behaviour while the webcam is disabled.
+- [ ] `camera_fixed.jpg` — genuine photo captured after the webcam is enabled.
+
+### Safety and evidence rules
+
+- Stop the Print Spooler only on your own PC when no other user depends on it, and start it again immediately after the fault test.
+- Do not restart the spooler or PC during the print-queue exercise.
+- Remove only the print jobs you created; never delete another person's jobs.
+- Disable only the identified webcam. Never disable keyboard, mouse, touchpad or unrelated devices.
+- Restore the webcam to **Enabled** and verify that it works before finishing.
+- Redact usernames, document contents, serial numbers and unique hardware identifiers before publishing logs or screenshots publicly.
+- If a virtual printer does not behave as the exercise expects, record the limitation honestly; do not claim an unobserved result.
+- This section describes the assignment only. It does not mean the practical work has been completed.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is a peripheral device? Give two examples commonly used with a desktop computer.
