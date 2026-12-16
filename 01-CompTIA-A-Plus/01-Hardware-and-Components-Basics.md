@@ -108,6 +108,48 @@ The practical topic includes removing and reinstalling RAM and storage drives, b
 
 ---
 
+## Day 4 — GPUs and Cooling Systems
+
+**Study time:** 30 minutes theory + 30 minutes practical
+
+### Theory — 30 minutes
+
+Study the fundamentals of graphics hardware and PC cooling:
+
+- **GPU (Graphics Processing Unit):** Handles graphics rendering and highly parallel workloads. Graphics may be integrated into the CPU/package or provided by a dedicated graphics card.
+- **Integrated GPU:** Shares system memory in many designs and is commonly sufficient for desktop use, video playback and lighter graphics workloads.
+- **Dedicated GPU:** A separate graphics processor/card, commonly with its own video memory (VRAM). Check the exact GPU model and manufacturer's specifications rather than estimating VRAM from a generic Windows field.
+- **GPU utilisation and memory:** Utilisation varies by engine, such as 3D, Video Decode or Compute. GPU memory use is distinct from overall GPU utilisation.
+- **Air cooling:** Fans move air through heatsinks and the case. Correct intake and exhaust paths help remove heat.
+- **Liquid cooling:** A pump circulates coolant between a component cold plate and a radiator. Radiator fans then transfer heat to the surrounding air. A sealed all-in-one cooler still uses fans and airflow.
+- **Thermal performance:** CPU/GPU clocks can change with workload, power limits and temperature. A single clock reading is not proof of sustained performance or a cooling fault.
+
+### Practical — 30 minutes
+
+Treat your own PC as the design workstation of a fictional Surat textile studio that you name. Continue using the `pc_hardware_passport` folder and prepare these four evidence files:
+
+1. **GPU report — `day4_gpu_report.txt`:** Record each detected GPU's exact name, whether it is integrated or dedicated, dedicated/shared video memory as applicable, driver version and driver date. Also record the active display's resolution and refresh rate. Distinguish dedicated VRAM from shared system memory; do not add them together or mistake a capped operating-system field for the true VRAM capacity.
+   - Windows: run `dxdiag /t dxdiag_report.txt`, wait for the report to finish, then inspect its Display/Render sections for GPU name, display memory, driver version/date and display mode. Use Windows Settings → System → Display → Advanced display to confirm resolution and refresh rate. `Win32_VideoController.AdapterRAM` can be capped at 4 GB and should not be treated as authoritative for larger VRAM.
+   - Linux: `lspci -k | grep -A3 -i vga` can identify graphics devices and kernel drivers. Use available built-in display settings to record resolution and refresh rate. If VRAM, driver date or another field is not exposed, write `not reported` rather than guessing.
+2. **GPU activity evidence — `gpu_idle.png` and `gpu_video.png`:** On Windows, capture the GPU panel in Task Manager → Performance. The idle screenshot should show utilisation and GPU memory. For the second screenshot, play a 1080p video fullscreen for one minute and capture the same panel. Select the relevant engine graph (for example, Video Decode) where available. Record the video player and the approximate capture time in your report. Do not claim that every GPU engine must show high utilisation; hardware acceleration and video content affect the result.
+   - Linux-only learners: complete this screenshot task on a TOPS lab Windows PC only with the trainer's permission. Do not install a monitoring tool on your own PC.
+3. **CPU sustained-speed observation — `cpu_sustained_speed.txt`:** The goal is to observe how CPU clock behaviour changes during a sustained workload. A five-minute all-core stress test can cause high temperatures, fan noise, power draw or throttling. Do not run it on a personal, unfamiliar, poorly ventilated or already overheating computer. Prefer a trainer-supervised lab desktop with known-good cooling and temperature monitoring. Record CPU model, workload start/end, clock reading at 60-second intervals, and any observed throttling or warnings. If safe temperature monitoring is unavailable, do not perform the full-load test; record that limitation and use a normal workload observation instead.
+   - Windows lab example supplied for trainer-supervised use: `1..$env:NUMBER_OF_PROCESSORS | ForEach-Object { Start-Job { while($true){} } }`. Record performance with `(Get-Counter '\Processor Information(_Total)\% Processor Performance').CounterSamples.CookedValue`. Stop the load after no more than five minutes and clean up jobs with `Get-Job | Stop-Job; Get-Job | Remove-Job -Force`.
+   - Linux lab example supplied for trainer-supervised use: start one `yes > /dev/null &` process per logical CPU, observe with `grep MHz /proc/cpuinfo`, and stop the test with `pkill yes`. The reported MHz values are instantaneous observations and may vary between cores.
+   - Keep vents unobstructed, save all work first, do not leave the load unattended, and stop immediately if the machine becomes unusually hot, unstable, noisy, or displays a thermal warning. Never exceed five minutes.
+4. **Cooling map — `cooling_map.png`:** Create an annotated photo or diagram identifying every externally visible vent and fan you can safely identify, whether the system uses air or liquid cooling (or whether the cooler type is unknown), and arrows showing the expected intake-to-exhaust airflow. Do not assume every vent contains a fan. You may use a thin paper strip near an external vent while the PC is operating to observe airflow, keeping it clear of openings and moving parts. Never insert anything into a vent.
+   - Keep your own PC closed. If internal fans, heatsinks, pump or radiator need to be identified, use a switched-off and unplugged TOPS lab desktop with the trainer present. Follow the trainer's ESD instructions; touch bare case metal only when instructed. Do not remove components or open a power supply.
+
+### Submission and accuracy rules
+
+- Include the fictional Surat textile studio name in `day4_gpu_report.txt`.
+- Save all four Day 4 evidence files inside `pc_hardware_passport`.
+- Use genuine observations. If a field cannot be confirmed, mark it `unknown` or `not reported`; do not invent model names, VRAM, temperatures, clock speeds or airflow direction.
+- Do not install drivers, monitoring tools or other software.
+- **Completion status:** Not completed until the reports and evidence are produced and reviewed.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is the function of the motherboard in a computer system?
