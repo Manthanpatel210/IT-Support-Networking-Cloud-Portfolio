@@ -40,6 +40,32 @@ Create a folder named `pc_hardware_passport` on your own PC or laptop and comple
 
 **Full instructions, commands, evidence requirements and submission checklist:** [Day 1 — Hardware Components Passport](Assignments/Day-01-Hardware-Components-Assignment.md).
 
+## Day 2 — Motherboard and CPU
+
+**Study time:** 30 minutes theory + 30 minutes practical
+
+### Theory — 30 minutes
+
+Study:
+
+- **Motherboard types and form factors:** ATX, microATX, Mini-ITX and proprietary laptop boards. Form factor affects physical size, mounting, expansion and case compatibility.
+- **CPU socket compatibility:** The CPU socket must match the board, but socket fit alone is not enough. Check the exact board's CPU support list, chipset and required BIOS/UEFI version.
+- **CPU functions:** The CPU fetches, decodes and executes instructions, performs calculations and coordinates processing tasks. Learn cores, threads, base clock and boost behaviour.
+- **Chipset functions:** The chipset provides or manages platform I/O such as additional USB, SATA and PCIe connectivity. Some controllers and PCIe lanes are integrated into the CPU, so not every device connects through the chipset.
+
+### Practical — 30 minutes
+
+Continue in your `pc_hardware_passport` folder and complete these four tasks:
+
+1. **Motherboard board card:** Create `day2_board_card.txt` with manufacturer/model, form factor, chipset, BIOS/UEFI version and date. Use built-in OS commands and the manufacturer's public support page/manual. Do not open the PC.
+2. **CPU socket check:** Create `cpu_socket_check.csv` with exactly three CPU rows: your own CPU, another same-manufacturer CPU using the same socket, and one using a different socket. Include socket, cores, threads, base clock and whether it fits your board. Confirm support using official product and board CPU-support pages.
+3. **Slot usage map:** Create `slot_usage_map.txt` covering every RAM slot, M.2 slot, SATA port and PCIe slot, marking used, free or unknown with evidence. Do not open a sealed laptop; use `unknown` when the evidence cannot establish the answer.
+4. **Chipset device list:** Create `chipset_devices.txt` with at least five devices/controllers and the bus each serves. Verify the connection path from official documentation; record `connection path unknown` when it cannot be established.
+
+**Safety:** Use only built-in OS tools and public manufacturer documentation. Do not install drivers/tools, change BIOS settings, open the PC or remove components. Never infer compatibility from socket type alone.
+
+**Full commands, CSV format, evidence rules and submission checklist:** [Day 2 — Motherboard and CPU Assignment](Assignments/Day-02-Motherboard-and-CPU-Assignment.md).
+
 ## Interview questions and model answers
 
 ### 1. What is the function of the motherboard in a computer system?
