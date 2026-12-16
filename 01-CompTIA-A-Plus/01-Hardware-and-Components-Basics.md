@@ -150,6 +150,54 @@ Treat your own PC as the design workstation of a fictional Surat textile studio 
 
 ---
 
+## Day 5 — PC Assembly and Disassembly
+
+**Study time:** 1 hour practical
+
+### Practical session — 60 minutes
+
+Use a desktop PC that you are authorised and trained to service. The goal is to practise a careful hardware workflow, document each step and verify the system afterwards. Continue in your `pc_hardware_passport` folder. Treat the machine as the workstation for a fictional college lab block that you name.
+
+1. **Upgrade fit check — `upgrade_fit_check.csv`:** Assess whether the PC could accept each proposed item: one 16 GB DDR5 memory stick, one additional NVMe M.2 SSD, one 3.5-inch HDD and one PCIe graphics card. Use exactly these columns: `item,fits (yes or no),evidence_file`. Use only `yes` or `no` for the verdict; if the available evidence is insufficient, do not guess—write `no` and explain in a note that compatibility could not be verified. Base the checks on `day2_board_card.txt`, `slot_usage_map.txt` and `day3_ram_report.txt`, plus the exact motherboard manual and official compatibility information where needed.
+   - **DDR5:** Confirm the board and CPU support DDR5, the current memory generation, available slot(s), capacity and supported module configuration. A free slot alone does not make DDR5 compatible.
+   - **NVMe M.2:** Confirm an available M.2 socket supports PCIe/NVMe, the drive length is supported, and no lane/port-sharing restriction prevents its use.
+   - **3.5-inch HDD:** Confirm a suitable physical drive bay, available SATA data port and SATA power connector. If case or PSU details are unknown, do not assume it fits.
+   - **PCIe graphics card:** Confirm a compatible available PCIe slot, case clearance, PSU capacity and required power connectors. Slot presence alone is not enough.
+   - Do not buy, order or install any proposed component. This is a compatibility assessment only.
+2. **Baseline inventory — `before_inventory.txt`:** Capture a stable inventory before touching hardware. Put each command directly above its output. Include RAM module details, drive model/capacity, CPU name and GPU name. Do not include volatile `free` or `top` output.
+   - Windows PowerShell examples:
+     - `Get-CimInstance Win32_PhysicalMemory | Format-List DeviceLocator,Capacity,SMBIOSMemoryType,Speed,ConfiguredClockSpeed`
+     - `Get-PhysicalDisk | Format-List FriendlyName,MediaType,BusType,Size`
+     - `Get-CimInstance Win32_Processor | Format-List Name`
+     - `Get-CimInstance Win32_VideoController | Format-List Name,DriverVersion`
+   - Linux examples:
+     - `sudo dmidecode -t memory`
+     - `lsblk -o NAME,MODEL,SIZE,TYPE,TRAN`
+     - `lscpu`
+     - `lspci -nn | grep -Ei 'vga|3d|display'`
+   - Record the date, device context and operating system. Redact serial numbers and other sensitive identifiers before including the output in a public repository.
+3. **RAM reseat and comparison — `after_inventory.txt`, `inventory_diff.txt` and `ram_reseat.jpg`:** Reseat one removable RAM module only on a serviceable desktop and only if you have the manufacturer's instructions and appropriate supervision. A TOPS lab PC with the trainer present is preferred. If you are not trained, the device is sealed, the RAM is soldered, or warranty/safety conditions are unclear, do not open it; observe a trainer demonstration and document that the hands-on step was not performed.
+   - Before opening: shut down fully, unplug the power cable and peripherals, follow the device manufacturer's guidance for disconnecting any internal battery (do not open or handle a battery unless trained), and use ESD precautions. Hold the power button for about 10 seconds only after external power is disconnected, if the manufacturer/trainer recommends it. Touch bare case metal only as part of the instructed ESD procedure; this is not a substitute for proper ESD protection.
+   - Never open a PSU, never work on a powered system, and never open a sealed laptop. Do not force the RAM module or touch its contacts.
+   - Photograph the correctly seated module beside a paper label for `ram_reseat.jpg`, without exposing serial numbers or personal information. Reassemble the case before reconnecting power.
+   - Boot the PC and confirm that the expected RAM capacity is detected in BIOS/UEFI or the operating system. Record the actual boot result; do not claim success if the system fails to start or memory is missing.
+   - Capture `after_inventory.txt` using the same commands and output format as the baseline. Create `inventory_diff.txt` with the comparison command and its output. Windows example: `Compare-Object (Get-Content before_inventory.txt) (Get-Content after_inventory.txt)`. Linux example: `diff -u before_inventory.txt after_inventory.txt`. An empty diff indicates identical text, but timestamps, ordering or harmless formatting differences can create a diff; explain any differences and compare the actual hardware fields. Never edit evidence merely to force an empty result.
+4. **One-page PC passport — `pc_passport.pdf`:** Create a one-page summary for your fictional college lab block with six clearly labelled component panels: motherboard, CPU, RAM, storage, GPU and cooling. Values must match the evidence in your passport files. Include the date, the computer context and a brief source/evidence filename for each panel. Add a boot-check statement that reflects what actually happened after the reseat. Write “Boot check passed after reseat” only if you personally verified a successful boot and the expected memory was detected; otherwise state the real outcome or “not performed”. Use a word processor already installed, such as LibreOffice Writer, and export to PDF.
+
+### Submission checklist
+
+- `upgrade_fit_check.csv`
+- `before_inventory.txt`
+- `after_inventory.txt` (or a clear note explaining why the physical reseat was not performed)
+- `inventory_diff.txt` (or a clear note explaining why comparison was not possible)
+- `ram_reseat.jpg` (only if a supervised reseat was performed)
+- `pc_passport.pdf`
+- Keep all files inside `pc_hardware_passport`. Submit the folder for review.
+
+**Accuracy and safety:** Do not purchase or install upgrade parts. Do not invent compatibility, hardware readings or a successful boot result. If the reseat is not safe or authorised, use a supervised demonstration instead. **Completion status:** Not completed until the evidence is produced and reviewed.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is the function of the motherboard in a computer system?
