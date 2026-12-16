@@ -11,6 +11,35 @@
 
 ---
 
+## Day 1 — Overview of Hardware Components
+
+**Study time:** 1 hour
+
+### Theory
+
+Study the purpose and basic operation of these core PC components:
+
+- **Motherboard:** The main circuit board that connects the computer's components and provides communication pathways.
+- **CPU:** Executes instructions and performs general-purpose processing.
+- **RAM:** Provides fast, temporary working memory for the operating system and active applications.
+- **GPU:** Processes graphics and parallel workloads; it may be integrated or a separate graphics card.
+- **Storage:** HDDs use magnetic spinning disks, while SSDs use flash memory. SSDs may use SATA or PCIe/NVMe interfaces.
+
+Understand why each component matters, how the components work together, and how to identify their actual make and model on a computer.
+
+### Practical assignment — PC Hardware Passport
+
+Create a folder named `pc_hardware_passport` on your own PC or laptop and complete the four practical tasks in the linked assignment:
+
+1. **Hardware specification report:** Save `day1_specs.txt` with each built-in operating-system command followed by its actual output. Record the CPU model and core count, total RAM, every drive's model and size, GPU name, and motherboard manufacturer and model.
+2. **File-save journey diagram:** Create an original `file_save_journey.png` for a fictional Ahmedabad CA firm. Trace opening, editing and saving a 20 MB Excel workbook through the CPU, RAM, storage, motherboard and display. Label every arrow and use the real hardware model names from your report.
+3. **Idle and workload readings:** Save `idle_reading.png` and `load_reading.png` from Task Manager's Performance tab on Windows, showing CPU, Memory, Disk and GPU. For the workload reading, use 15 browser tabs and one 1080p video. Linux users submit the specified `top` and `free -h` outputs as text files instead.
+4. **Six-component inventory:** Create `component_inventory.csv` with exactly six data rows: motherboard, CPU, RAM, storage, GPU and power source. Include the component, make/model, key specification and whether it is user-replaceable.
+
+**Important:** Use only tools already available in your operating system; install nothing. Record real observations, do not invent specifications or readings, check replaceability against the computer manufacturer's documentation, and never open a PSU or power adapter.
+
+**Full instructions, commands, evidence requirements and submission checklist:** [Day 1 — Hardware Components Passport](Assignments/Day-01-Hardware-Components-Assignment.md).
+
 ## Interview questions and model answers
 
 ### 1. What is the function of the motherboard in a computer system?
