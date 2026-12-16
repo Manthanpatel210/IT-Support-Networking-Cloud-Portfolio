@@ -66,6 +66,48 @@ Continue in your `pc_hardware_passport` folder and complete these four tasks:
 
 **Full commands, CSV format, evidence rules and submission checklist:** [Day 2 — Motherboard and CPU Assignment](Assignments/Day-02-Motherboard-and-CPU-Assignment.md).
 
+## Day 3 — RAM and Storage
+
+**Study time:** 30 minutes theory + 30 minutes practical
+
+### Theory — 30 minutes
+
+Study the differences between RAM generations and storage technologies:
+
+- **DDR3, DDR4 and DDR5 RAM:** Compare their physical notch positions, supported speeds, voltage and architecture. They are not interchangeable; the motherboard and CPU must support the memory generation.
+- **HDD:** Uses magnetic spinning platters and moving read/write heads. It is generally slower but can offer economical high-capacity storage.
+- **SATA SSD:** Uses flash memory and connects through the SATA interface. It is generally much faster and has lower access latency than an HDD.
+- **NVMe SSD:** Uses the NVMe protocol over PCIe, commonly in an M.2 form factor. M.2 is a form factor, not proof that a drive is NVMe; M.2 drives can also use SATA.
+- **RAM versus storage:** RAM is temporary working memory; storage retains files when the computer is powered off.
+
+### Practical — 30 minutes
+
+Continue using your `pc_hardware_passport` folder. Treat your own PC as the billing PC of a fictional three-branch kirana chain that you name. Complete and save these four evidence files:
+
+1. **RAM report — `day3_ram_report.txt`:** List each detected RAM module's capacity, DDR generation, rated speed and slot label. Include the number of memory slots used out of the total detected slots. Use the operating system's reported information, not a physical label. If the OS reports an unknown memory type or speed, record it as unknown rather than guessing.
+   - Windows PowerShell: `Get-CimInstance Win32_PhysicalMemory | Select-Object DeviceLocator,Capacity,SMBIOSMemoryType,Speed,ConfiguredClockSpeed`. SMBIOS memory type values include 24 = DDR3, 26 = DDR4 and 34 = DDR5.
+   - Linux: `sudo dmidecode -t memory`. Review the populated device entries and their Type, Size, Speed and Locator fields.
+2. **Storage report — `day3_storage_report.txt`:** List every detected drive with its model, capacity, media type (HDD or SSD), interface (SATA or NVMe) and health status. If a field is reported as `Unspecified`, cross-check the exact model against the manufacturer's public specification page and document the source. Do not guess health status or interface.
+   - Windows PowerShell: `Get-PhysicalDisk | Select-Object FriendlyName,MediaType,BusType,Size,HealthStatus`. If the result is incomplete, use the drive model in Device Manager or another built-in view and the manufacturer's documentation.
+   - Linux: `lsblk -d -o NAME,MODEL,SIZE,ROTA,TRAN`. ROTA 1 generally indicates a rotational drive; ROTA 0 generally indicates non-rotational storage. Use the model's official specification to distinguish SATA SSD from NVMe where the transport field is unclear. Linux's `lsblk` output alone does not provide a reliable drive health assessment; record health as unavailable unless a built-in/vendor-supported status is available.
+3. **Storage speed evidence — `storage_speed_proof.txt`:** Create a 1 GB test file, copy it on the same drive, record the elapsed time and calculate the approximate rate using **1,024 MB ÷ seconds = MB/s**. Record the exact command, source/destination paths, elapsed time and calculation. Keep at least 3 GB free before starting, save your work first, and delete both test files afterwards.
+   - Windows (PowerShell running as Administrator to create the file): `fsutil file createnew test1gb.bin 1073741824`; then time a copy with `Measure-Command { Copy-Item .\test1gb.bin .\test1gb-copy.bin }`.
+   - Linux: `dd if=/dev/zero of=test1gb.bin bs=1M count=1024 oflag=direct`; then time `cp test1gb.bin test1gb-copy.bin`.
+   - **Interpretation:** This is a simple local copy exercise, not a certified benchmark. Copying on the same drive can be affected by file-system caching, write caching, copy-on-write/reflink behaviour and background activity. Report the observed result and these limitations; do not present it as the drive's guaranteed or sustained manufacturer speed. If the command fails or the system becomes slow, stop and record the issue rather than repeatedly running it.
+4. **Memory pressure evidence — `ram_pressure_proof.txt`:** Record memory readings once at idle and again during normal browser use when memory use is above 80%, if your computer can safely reach that level. Save work first, open tabs gradually and stop immediately if the PC slows down, becomes unstable or starts swapping heavily. Do not force the machine to reach 80% if doing so would risk losing work.
+   - Windows PowerShell: `Get-Counter '\Memory\Available MBytes','\Memory\Pages/sec' -SampleInterval 2 -MaxSamples 5`. Record the timestamp and whether the readings were idle or under workload.
+   - Linux: `vmstat -S M 2 5`. Record the relevant memory and swap columns; sustained non-zero `si` or `so` values indicate swap activity during the sample.
+
+### Safe hardware handling
+
+The practical topic includes removing and reinstalling RAM and storage drives, but do this only if you have a desktop or serviceable device, the manufacturer's instructions permit it, and you are confident working inside it. Shut down fully, disconnect AC power and peripherals, follow the manufacturer's battery-disconnection guidance for laptops, use ESD precautions, and handle modules/drives by their edges. Never force a component or open a sealed device. If you are not trained or the device is under warranty, use a labelled diagram or supervised demonstration instead and document that the physical removal/reinstallation was not performed. Never open a power supply.
+
+**Submission:** Keep all four Day 3 files inside `pc_hardware_passport`. Include the fictional kirana chain name and branch context in the RAM report. Do not include passwords, serial numbers or other sensitive identifiers in public evidence.
+
+**Completion status:** Not completed until the actual reports and evidence are produced and reviewed.
+
+---
+
 ## Interview questions and model answers
 
 ### 1. What is the function of the motherboard in a computer system?
