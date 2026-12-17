@@ -814,3 +814,277 @@ When all applicable evidence files and the register are ready:
 **Evidence review:** _Mark complete only after checking the files, formulas, quotations and ZIP._
 
 Adding this assignment to the study guide does not mean the practical work has been completed.
+
+---
+
+# Day 3 — BIOS and POST Troubleshooting: Practical Assignment
+
+**CompTIA A+ section:** Troubleshooting and Helpdesk  
+**Topic:** BIOS/UEFI, POST indicators, firmware messages and the boot chain  
+**Theory:** 30 minutes — understand BIOS/UEFI and common POST errors  
+**Practical:** 30 minutes — research and analyze POST indicators for your exact PC model  
+**Assignment status:** Not started  
+**Scenario:** Prepare a read-only firmware and boot record for the fictional Rajkot coaching institute **Gyan Setu Classes** using your own PC and its manufacturer's documentation.
+
+> **Important:** This is a record-and-analysis exercise. Do not change firmware settings. Do not change boot order, firmware passwords, Secure Boot, TPM, storage/SATA mode or any other setting. Exit firmware setup using **Exit Discarding Changes**. Never share a photo or report that shows a serial number, asset tag, recovery key or other sensitive identifier.
+
+## Submission folder
+
+Create a local folder named `gyan_setu_s3`:
+
+```text
+gyan_setu_s3/
+├── bios_snapshot.txt
+├── setup_1_main.jpg
+├── setup_2_boot.jpg
+├── setup_3_hardware.jpg
+├── post_code_reference.csv
+├── post_tickets.csv
+├── boot_chain_proof.txt
+└── gyan_setu_s3.zip
+```
+
+Use only the files and commands applicable to your operating system and firmware. Do not create fake photos, manual entries, boot records or diagnostic codes.
+
+---
+
+## Task 1 — Create a read-only BIOS/UEFI snapshot
+
+Record firmware information from your own PC for Gyan Setu Classes.
+
+### Windows 11
+
+Open PowerShell and run:
+
+```powershell
+Get-CimInstance Win32_BIOS | Format-List Manufacturer,SMBIOSBIOSVersion,ReleaseDate
+```
+
+Copy the actual output into **`bios_snapshot.txt`**.
+
+Next:
+
+1. Press **Win + R**, enter `msinfo32`, and press Enter.
+2. In System Information, locate **BIOS Mode** and **Secure Boot State** under System Summary.
+3. Copy those two exact lines into `bios_snapshot.txt`, along with the command output.
+4. Record the date you collected the information.
+
+Example layout (replace every placeholder with your real output):
+
+```text
+Gyan Setu Classes — BIOS/UEFI Snapshot
+Collection date: YYYY-MM-DD
+
+Command:
+Get-CimInstance Win32_BIOS | Format-List Manufacturer,SMBIOSBIOSVersion,ReleaseDate
+
+[Paste actual command output here]
+
+From msinfo32 > System Summary:
+BIOS Mode: [actual value]
+Secure Boot State: [actual value]
+```
+
+### Linux alternative
+
+Run the read-only firmware query:
+
+```bash
+sudo dmidecode -t bios
+```
+
+Save the actual output in `bios_snapshot.txt`. Review it carefully and redact serial numbers or identifying information. Linux distributions may also expose firmware mode through other system information, but do not install extra tools for this task.
+
+### Capture the firmware setup screens
+
+On Windows 11, use the supported recovery route:
+
+1. Hold **Shift** while selecting **Restart**.
+2. Select **Troubleshoot → Advanced options → UEFI Firmware Settings → Restart**.
+3. Photograph the following screens using a phone, if those screens exist on your model:
+   - `setup_1_main.jpg` — main/information screen.
+   - `setup_2_boot.jpg` — boot information or boot options screen.
+   - `setup_3_hardware.jpg` — hardware/diagnostic information screen.
+4. Do not select or change any setting. If a screen is unavailable on your model, record **Not available on this model** in `bios_snapshot.txt`; do not substitute a different screen and label it as the requested one.
+5. Exit using **Exit Discarding Changes**. Do not save changes.
+
+If you cannot safely reach firmware setup, stop and record the limitation. Do not force a firmware menu or change settings to complete the assignment.
+
+### Photo privacy check
+
+Before saving or sharing each photo, inspect the entire screen. Crop or redact serial numbers, product keys, UUIDs, asset tags, QR codes and any other unique identifiers. Do not photograph or share a BitLocker recovery key. If safe redaction is not possible, do not submit that photo; explain why in `bios_snapshot.txt`.
+
+**Task 1 evidence:** `bios_snapshot.txt` and the three safe setup photos, where available.
+
+---
+
+## Task 2 — Build a model-specific POST code reference
+
+Create **`post_code_reference.csv`** with these exact columns:
+
+```csv
+Indicator_Type,Indicator,Meaning,First_Safe_Action,Manual_Page
+```
+
+### Use only your own PC maker's manual
+
+1. Identify the exact manufacturer and model of your own PC from its system information or product documentation.
+2. Visit the PC manufacturer's official support website.
+3. Find the free user guide, maintenance/service guide or troubleshooting manual for that exact model.
+4. Search within the manual for terms such as **beep code**, **diagnostic LED**, **POST**, **startup error**, **blink code** or **error message**.
+5. Enter at least **8 genuine beep, LED or on-screen error entries** that the manual actually documents.
+6. For every entry, record the indicator type, exact indicator/code, the manual's meaning, a safe first action consistent with the manual, and the printed page number or PDF page number.
+7. If the manual has no relevant codes or does not explain a particular indicator, write **`NOT_IN_MANUAL`** in the relevant field. Do not use another manufacturer's code chart, generic internet lists or AI guesses to fill gaps.
+
+### CSV layout and maker/model identification
+
+Keep the required five-column header unchanged. Put a clearly labelled `MODEL_INFO` record as the first data row, using the Indicator_Type field to identify it and the Indicator/Meaning fields to record the manufacturer and exact model. Use `NOT_APPLICABLE` in First_Safe_Action and Manual_Page for this metadata row. Follow it with at least eight documented indicator entries when your manual provides them. If your exact manual documents fewer than eight, include every genuine entry and state that the manual contains fewer; never invent entries to reach eight.
+
+Example structure only — do not copy these placeholders as diagnostic facts:
+
+```csv
+Indicator_Type,Indicator,Meaning,First_Safe_Action,Manual_Page
+MODEL_INFO,"Maker: [your manufacturer]; Model: [your exact model]",Manual source: [manual title/version],NOT_APPLICABLE,NOT_APPLICABLE
+[actual type],[exact documented indicator],[manual meaning],[safe action from manual],[page]
+```
+
+Do not guess what a beep sequence or LED colour means. Meanings differ across manufacturers and models, and even firmware vendors may use different patterns.
+
+**Task 2 evidence:** `post_code_reference.csv` and the official manual title/source recorded in the CSV or in `bios_snapshot.txt`.
+
+---
+
+## Task 3 — Analyze the four Gyan Setu POST and boot tickets
+
+Create **`post_tickets.csv`** with these exact columns:
+
+```csv
+Ticket_ID,Symptom,Matched_Row,First_Safe_Action,Escalate_To
+```
+
+Enter the four fictional tickets exactly as follows:
+
+| Ticket_ID | Symptom |
+|---|---|
+| GS-1 | DRAM LED stays lit, no display |
+| GS-2 | three short beeps then black screen |
+| GS-3 | CMOS checksum error |
+| GS-4 | No boot device found |
+
+### Matching rules
+
+- **Matched_Row:** Enter the actual data-row number in your `post_code_reference.csv` that documents the same indicator/message. If your exact manual does not document it, enter **`NOT_IN_MANUAL`**. Do not match a generic code from another manufacturer's manual.
+- **First_Safe_Action:** Give a non-destructive action. Examples include checking the exact model manual, recording the message, checking the date/time and boot-device list without changing it, or checking the monitor and cable. Any physical inspection or reseating must be performed only after the PC is fully shut down, unplugged and handled with appropriate ESD precautions.
+- **Escalate_To:** Identify the appropriate support route, such as the PC manufacturer's authorized service provider, the organization's hardware support team or a qualified technician.
+
+### Ticket-specific guidance
+
+**GS-1 — DRAM LED stays lit, no display**
+
+Use the LED meaning only if your own model's manual documents it. Otherwise mark `NOT_IN_MANUAL`. Do not assume every DRAM LED pattern proves that a RAM module is defective.
+
+**GS-2 — Three short beeps then black screen**
+
+Beep codes are model/firmware-specific. Match the exact pattern only if your own PC maker's manual documents it. If not, use `NOT_IN_MANUAL` and escalate rather than guessing.
+
+**GS-3 — CMOS checksum error**
+
+This is a generic firmware message and may have several causes. A safe first step is to record the exact message and check the displayed date/time. Do not clear CMOS, load defaults or change firmware settings as part of this assignment. Consult the model manual and escalate if it persists.
+
+**GS-4 — No boot device found**
+
+This message does not automatically mean the drive has failed. Record the message and, without changing anything, inspect whether the expected drive appears in the firmware's storage/boot information. Do not change boot order, switch SATA mode, initialize a disk or modify boot configuration. Escalate if the expected drive is absent or the message persists.
+
+All four tickets are fictional analysis exercises. Do not create faults on your own PC.
+
+**Task 3 evidence:** `post_tickets.csv`.
+
+---
+
+## Task 4 — Save read-only boot-chain evidence
+
+Create **`boot_chain_proof.txt`** to document the disk, partition and boot configuration currently visible to your operating system. These commands inspect configuration; they do not intentionally change it.
+
+### Windows — Administrator PowerShell
+
+Open PowerShell as Administrator and run each command:
+
+**1. Disk layout**
+
+```powershell
+Get-Disk | Format-Table Number,FriendlyName,PartitionStyle
+```
+
+**2. Partition layout**
+
+```powershell
+Get-Partition | Format-Table DiskNumber,PartitionNumber,Type,Size
+```
+
+**3. Boot configuration enumeration**
+
+```powershell
+bcdedit /enum
+```
+
+Copy the commands and their actual output into `boot_chain_proof.txt`. Do not include identifiers or device details that should remain private; redact sensitive identifiers while preserving the relevant boot configuration information.
+
+**Strict constraint:** Use `bcdedit /enum` only. Never use `bcdedit /set`, `/delete`, `/create` or any command that modifies the Boot Configuration Data store. Do not use DiskPart or change partitions.
+
+### Linux alternative
+
+Run:
+
+```bash
+lsblk -f
+sudo efibootmgr
+```
+
+Save the actual command output in `boot_chain_proof.txt`. If `efibootmgr` is unavailable or the system is not booted in UEFI mode, record the actual limitation. Do not install software or change EFI boot entries.
+
+### Interpret the evidence carefully
+
+- Windows systems installed in UEFI mode commonly use a GPT system disk with an EFI System Partition (ESP).
+- Check the actual `BIOS Mode`, disk `PartitionStyle`, partition types and boot entries from your own outputs.
+- Do not claim that the PC uses UEFI/GPT unless the evidence supports it.
+- A disk being GPT does not, by itself, prove that the current Windows session booted in UEFI mode.
+- Do not change boot order, partitions or boot entries to make the evidence match an expected result.
+
+**Task 4 evidence:** `boot_chain_proof.txt`.
+
+---
+
+## Safety, privacy and accuracy rules
+
+- Record firmware settings only; do not change or save any BIOS/UEFI setting.
+- Exit setup using **Exit Discarding Changes**.
+- Never change boot order, firmware password, Secure Boot, TPM or SATA/storage mode.
+- Never share a photo containing a serial number, product key, recovery key, UUID, asset tag or QR code.
+- Use only the exact PC maker/model manual for POST code meanings. Use `NOT_IN_MANUAL` rather than guessing.
+- Do not create a real hardware fault to reproduce a ticket.
+- For any physical step, shut down and unplug the PC first and follow ESD precautions. Do not open a power supply.
+- Use only read-only boot commands. Do not use `bcdedit /set` or other BCD modification commands.
+- Do not change partitions, format drives, clear CMOS or modify EFI boot entries.
+- Preserve actual command output and explain unavailable tools honestly.
+
+## Final submission checklist
+
+- [ ] Created the `gyan_setu_s3` folder.
+- [ ] Saved the actual BIOS vendor/version/date output in `bios_snapshot.txt`.
+- [ ] Added the actual BIOS Mode and Secure Boot State lines (Windows) or documented the Linux alternative.
+- [ ] Captured and privacy-checked the three setup photos, or documented unavailable screens safely.
+- [ ] Found the official manual for the exact PC model.
+- [ ] Created `post_code_reference.csv` using only that manual and at least eight documented entries where available.
+- [ ] Used `NOT_IN_MANUAL` wherever the manual does not document a code.
+- [ ] Created `post_tickets.csv` with all four tickets and non-destructive actions.
+- [ ] Saved actual read-only disk, partition and boot-enumeration output in `boot_chain_proof.txt`.
+- [ ] Redacted sensitive identifiers from all files and photos.
+- [ ] Created and checked `gyan_setu_s3.zip`.
+
+## Completion record
+
+**Status:** Not started  
+**Date completed:** _Add only after the evidence has been collected and reviewed._  
+**Evidence review:** _Mark complete only after checking the photos, model-specific manual entries, ticket matches and boot-chain output._
+
+Adding this assignment to the study guide does not mean the practical work has been completed.
