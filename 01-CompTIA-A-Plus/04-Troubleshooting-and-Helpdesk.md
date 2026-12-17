@@ -1088,3 +1088,280 @@ Save the actual command output in `boot_chain_proof.txt`. If `efibootmgr` is una
 **Evidence review:** _Mark complete only after checking the photos, model-specific manual entries, ticket matches and boot-chain output._
 
 Adding this assignment to the study guide does not mean the practical work has been completed.
+
+---
+
+# Day 4 — Component-Specific Troubleshooting: Practical Assignment
+
+**CompTIA A+ section:** Troubleshooting and Helpdesk  
+**Topic:** RAM, storage and GPU/display diagnostics  
+**Practical:** 1 hour — perform safe, evidence-based component checks and create a service ticket  
+**Assignment status:** Not started  
+**Scenario:** Prepare a diagnostic service record for the fictional Surat textile showroom **Rangoli Textiles**, terminal **RT-PC-04**, using your own PC for the actual read-only checks.
+
+## Submission folder
+
+Create a local folder named rangoli_s4:
+
+~~~text
+rangoli_s4/
+├── ram_test_result.txt
+├── disk_check.txt
+├── gpu_health.txt
+├── RT-2026-014.txt
+└── rangoli_s4.zip
+~~~
+
+Do not fabricate diagnostic output or claim that a component failed unless your evidence supports that conclusion.
+
+---
+
+## Task 1 — Check RAM using Windows Memory Diagnostic
+
+Run Windows Memory Diagnostic in **Standard** mode on your own PC.
+
+### Windows
+
+1. Save your work and close applications before starting.
+2. Press **Win + R**, type mdsched.exe, and press Enter.
+3. Select **Restart now and check for problems** only when you are ready for the PC to restart.
+4. When the Windows Memory Diagnostic screen appears, confirm that the test is set to **Standard** mode. Do not change it to Extended.
+5. Allow the test to finish and let Windows restart.
+6. Sign in, open PowerShell as Administrator and run:
+
+~~~powershell
+Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'} -MaxEvents 1 | Format-List TimeCreated,Id,Message
+~~~
+
+7. Save the command and its actual output in **ram_test_result.txt**.
+
+Suggested file structure (replace the placeholder with the actual result):
+
+~~~text
+Rangoli Textiles — RAM Diagnostic
+Test: Windows Memory Diagnostic
+Mode: Standard
+Command:
+Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'} -MaxEvents 1 | Format-List TimeCreated,Id,Message
+
+[Paste actual output here]
+~~~
+
+If no result event is returned, record the actual PowerShell message or state that no result event was found. Do not write that RAM passed unless the event explicitly supports that conclusion. If the test has not completed, record **Test not completed**.
+
+### Linux alternative
+
+Run:
+
+~~~bash
+sudo dmidecode -t memory
+~~~
+
+Save the actual output in ram_test_result.txt, then add this exact line:
+
+~~~text
+memtest not run
+~~~
+
+This reports memory-module information; it does not test RAM for errors. Do not claim a memory test passed on Linux from this command.
+
+**Task 1 evidence:** ram_test_result.txt.
+
+---
+
+## Task 2 — Perform a read-only storage check
+
+Check the system drive without attempting repairs.
+
+### Windows
+
+Open **Command Prompt as Administrator** and run:
+
+~~~cmd
+chkdsk C:
+~~~
+
+Do not add /f, /r, /x or any repair option. Save the command and its actual output in **disk_check.txt**.
+
+Next, open PowerShell as Administrator and run:
+
+~~~powershell
+Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-List Temperature,Wear,ReadErrorsTotal,WriteErrorsTotal,PowerOnHours
+~~~
+
+Append the actual output to disk_check.txt. If a field is blank or the drive does not expose it, write **not exposed** beside that field. Do not estimate or fill in missing values.
+
+Suggested file structure:
+
+~~~text
+Rangoli Textiles — Storage Diagnostic
+Command 1: chkdsk C:
+[Paste actual output]
+
+Command 2:
+Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-List Temperature,Wear,ReadErrorsTotal,WriteErrorsTotal,PowerOnHours
+[Paste actual output]
+
+Unavailable fields:
+[Identify fields that were blank or not exposed]
+~~~
+
+### Linux alternative
+
+If smartctl is already installed, identify the correct disk first with lsblk, then run the read-only query using its actual device path:
+
+~~~bash
+sudo smartctl -H -A /dev/<disk>
+~~~
+
+Replace <disk> with the correct device name; do not copy the placeholder literally. If smartctl is not installed, do not install it for this assignment. Run:
+
+~~~bash
+lsblk
+~~~
+
+Save the actual output and state that detailed SMART health data was unavailable. Do not infer drive health from lsblk alone.
+
+### Storage interpretation
+
+- A clean chkdsk C: result is a read-only filesystem check; it is not a complete physical-drive health certification.
+- Missing reliability counters are not proof of a healthy or faulty drive.
+- If the output reports errors, preserve the exact message and describe it without claiming a cause that the output does not establish.
+
+**Task 2 evidence:** disk_check.txt.
+
+---
+
+## Task 3 — Collect GPU and display-adapter evidence
+
+Collect driver/device information and relevant System events for the fictional Rangoli Textiles billing PC.
+
+### Windows
+
+1. Open Command Prompt or PowerShell.
+2. Run:
+
+~~~cmd
+dxdiag /t gpu_report.txt
+~~~
+
+3. Wait for the report to be generated.
+4. Open gpu_report.txt and copy the complete **Display Devices** section and the **Notes** line(s) into your assignment file **gpu_health.txt**. Keep the actual device names and driver details, but redact personal identifiers.
+5. Run this read-only PowerShell query for the last 30 days:
+
+~~~powershell
+Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Display';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue
+~~~
+
+6. Append the command and its actual output to gpu_health.txt.
+7. If there are no matching Display events, add the exact line **Zero Display events** under the command.
+
+Do not delete the generated gpu_report.txt until you have copied and checked the required sections. It is an intermediate source file; the four-file submission ZIP is based on the required assignment files.
+
+### Linux alternative
+
+Run:
+
+~~~bash
+lspci -k | grep -A3 -Ei 'vga|3d'
+journalctl -k | grep -Ei 'gpu|drm'
+~~~
+
+Save both commands and their actual outputs in gpu_health.txt. If the event search returns no matching lines, add **Zero Display events** only if that is an accurate description of the search result. If a command is unavailable or access is denied, preserve the actual limitation.
+
+### Interpretation notes
+
+- Windows Display event **4101** means the display driver stopped responding and recovered. It is evidence of a driver timeout/recovery event, not automatic proof that the GPU hardware is defective.
+- No matching Display events means only that this query found no matching entries; it does not prove the GPU is fault-free.
+- Do not update, roll back, uninstall or reinstall any graphics driver for this assignment.
+- Do not run a GPU stress test or benchmark.
+
+**Task 3 evidence:** gpu_health.txt.
+
+---
+
+## Task 4 — Write the service ticket and package the evidence
+
+Create **RT-2026-014.txt** for fictional terminal **RT-PC-04** at Rangoli Textiles.
+
+Use the following structure:
+
+~~~text
+Ticket_ID: RT-2026-014
+Customer: Rangoli Textiles
+Device: RT-PC-04
+Reported_Symptom: [Invent a fictional user-reported symptom]
+
+RAM: [PASS/WARN/FAIL] — Command: [actual command] — Evidence: "[one exact line from ram_test_result.txt]"
+STORAGE: [PASS/WARN/FAIL] — Command: [actual command] — Evidence: "[one exact line from disk_check.txt]"
+DISPLAY: [PASS/WARN/FAIL] — Command: [actual command] — Evidence: "[one exact line from gpu_health.txt]"
+
+Action: [Monitor/Repair/Replace]
+Reason: [Explain the evidence supporting the action]
+~~~
+
+### Verdict rules
+
+- **PASS:** Use only when the actual evidence supports a successful check.
+- **WARN:** Use when evidence is incomplete, a field is unavailable, an event needs investigation, or the result is inconclusive.
+- **FAIL:** Use only when the actual diagnostic evidence explicitly supports a failure.
+- Every RAM, STORAGE and DISPLAY line must quote one exact, real line from its corresponding evidence file. Do not paraphrase inside the quotation marks.
+- If a command failed, quote the actual error line and normally classify the result as WARN unless the evidence establishes a failure.
+- On Linux, the RAM file must disclose **memtest not run**; do not mark RAM PASS on the basis of dmidecode.
+- Do not label a GPU defective solely because a Display event 4101 occurred.
+- The reported symptom may be fictional, but the diagnostic results and evidence quotations must come from your actual files.
+
+### Choosing the final action
+
+- **Monitor:** Appropriate when checks do not show a confirmed fault or the evidence is inconclusive and follow-up observation is reasonable.
+- **Repair:** Use only when a specific repair is supported by the evidence and can be safely recommended; do not perform repairs as part of this assignment.
+- **Replace:** Use only when evidence and appropriate confirmation support a failed component. Do not recommend replacement based on a guess.
+
+### ZIP submission
+
+1. Confirm that all four required files exist:
+   - ram_test_result.txt
+   - disk_check.txt
+   - gpu_health.txt
+   - RT-2026-014.txt
+2. Check that every quoted line in the service ticket matches the source file exactly.
+3. Remove personal identifiers, serial numbers and sensitive system details.
+4. Compress the four files into **rangoli_s4.zip**.
+5. Open the ZIP and verify its contents.
+
+**Task 4 evidence:** RT-2026-014.txt and rangoli_s4.zip.
+
+---
+
+## Safety, privacy and accuracy rules
+
+- Save your work before starting Windows Memory Diagnostic because the test requires a restart.
+- Use Standard mode only.
+- Keep storage checks read-only: use chkdsk C: without repair switches.
+- Do not run chkdsk /f or chkdsk /r.
+- Do not install diagnostic utilities or run stress tests/benchmarks.
+- Do not update, roll back or uninstall graphics drivers.
+- Do not invent readings, event records, component failures or evidence quotations.
+- Redact serial numbers, usernames, computer names and other personal identifiers before sharing.
+- If a result is missing or a field is not exposed, record that limitation honestly.
+
+## Final submission checklist
+
+- [ ] Created the rangoli_s4 folder.
+- [ ] Ran Windows Memory Diagnostic in Standard mode and saved the actual result, or used the Linux alternative and recorded memtest not run.
+- [ ] Ran the read-only storage checks and saved actual output.
+- [ ] Recorded unavailable storage fields as not exposed.
+- [ ] Saved the required GPU/display report sections and 30-day event query output.
+- [ ] Created RT-2026-014.txt with RAM, STORAGE and DISPLAY verdicts.
+- [ ] Verified all three ticket evidence quotations against the source files.
+- [ ] Chose the final action based on evidence, not assumption.
+- [ ] Redacted personal information.
+- [ ] Created and checked rangoli_s4.zip.
+
+## Completion record
+
+**Status:** Not started  
+**Date completed:** _Add only after the evidence has been collected and reviewed._  
+**Evidence review:** _Mark complete only after checking all four files, the real quotations and the ZIP._
+
+Adding this assignment to the study guide does not mean the practical work has been completed.
