@@ -540,3 +540,277 @@ After checking that the reports are genuine and redacted:
 **Evidence review:** _Mark complete only after checking the files and ZIP._
 
 This assignment is complete only when the actual diagnostic evidence has been collected, redacted, indexed and packaged. Adding this assignment document to GitHub does not mean the practical work has been completed.
+
+---
+
+# Day 2 — Diagnosing Hardware Failures: Practical Assignment
+
+**CompTIA A+ section:** Troubleshooting and Helpdesk  
+**Topic:** Common hardware failures, performance evidence, PSU rail tolerance and event-log investigation  
+**Theory:** 30 minutes — common hardware issues and their symptoms  
+**Practical:** 30 minutes — interpret supplied PSU readings and collect safe software diagnostics  
+**Assignment status:** Not started  
+**Scenario:** Diagnose three fictional support tickets for the Vadodara pharmacy chain **Sanjeevani Medico**, using your own PC for read-only performance and event evidence.
+
+> **Important safety clarification:** The multimeter portion is a theory/lab simulation only. Do not connect probes to your PC, PSU, motherboard, wall outlet or power adapter. Do not open a PSU or any powered equipment. Use only the supplied voltage readings in Task 2. No physical electrical testing is required or permitted at home.
+
+## Submission folder
+
+Create a local folder named `sanjeevani_s2` and save the files below:
+
+```text
+sanjeevani_s2/
+├── perf_idle.csv
+├── perf_load.csv
+├── psu_rail_check.xlsx
+├── hardware_event_hunt.txt
+├── sanjeevani_fault_register.csv
+└── sanjeevani_s2.zip
+```
+
+Use the files that apply to your operating system. Do not invent missing output or create fake diagnostic evidence.
+
+---
+
+## Task 1 — Capture idle and normal-use performance logs
+
+Capture two separate **60-sample** performance logs from your own PC.
+
+### Windows
+
+Open Command Prompt or PowerShell in the `sanjeevani_s2` folder.
+
+**Idle capture**
+
+1. Close unnecessary applications and leave the PC at the desktop without active work.
+2. Run:
+
+```cmd
+typeperf "\Processor(_Total)\% Processor Time" "\Memory\Available MBytes" "\PhysicalDisk(_Total)\% Disk Time" -sc 60 -o perf_idle.csv
+```
+
+3. Wait for all 60 samples to finish. The output file must be `perf_idle.csv`.
+
+**Normal-use capture**
+
+1. Open a video and play it normally.
+2. Open 10 browser tabs with ordinary pages. Do not run benchmarks, stress tests, downloads or other artificial workloads.
+3. While the video plays and the tabs remain open, run:
+
+```cmd
+typeperf "\Processor(_Total)\% Processor Time" "\Memory\Available MBytes" "\PhysicalDisk(_Total)\% Disk Time" -sc 60 -o perf_load.csv
+```
+
+4. Wait for all 60 samples to finish. The output file must be `perf_load.csv`.
+
+If you need to repeat a capture and the output file already exists, add `-y` to the command to overwrite it. Do not overwrite evidence you want to keep.
+
+### Linux alternative
+
+Use `vmstat` to capture 60 one-second samples for each condition:
+
+**Idle:**
+
+```bash
+vmstat 1 60 > perf_idle.txt
+```
+
+**Normal use:** play a video and keep 10 browser tabs open, then run:
+
+```bash
+vmstat 1 60 > perf_load.txt
+```
+
+For Linux, use the two `.txt` files in the fault register instead of the Windows CSV files. Do not claim these files contain Windows-style per-disk counters; `vmstat` reports system memory, process, CPU and I/O statistics.
+
+### Review your evidence
+
+- Confirm that each capture contains the expected 60 samples (Windows may include a header and timestamp row in addition to the samples).
+- Compare CPU activity, available memory and disk activity between idle and normal use where those counters are available.
+- Record what the data actually shows. High activity is not automatically proof of a faulty component.
+- If a counter is unavailable, preserve the real error/output and note the limitation. Do not invent values.
+
+**Task 1 evidence:** Windows: `perf_idle.csv` and `perf_load.csv`. Linux: `perf_idle.txt` and `perf_load.txt`.
+
+---
+
+## Task 2 — Build the PSU rail tolerance spreadsheet
+
+Create an Excel workbook named **`psu_rail_check.xlsx`** for a fictional Sanjeevani Medico billing PC.
+
+This is a spreadsheet exercise using supplied readings only. **Do not take measurements on your own computer.**
+
+Create a worksheet with these exact columns:
+
+| Rail | Nominal_V | Reading_V | Min_V | Max_V | Result |
+|---|---:|---:|---:|---:|---|
+| +12V | 12.00 | 12.31 | formula | formula | formula |
+| +12V | 12.00 | 11.28 | formula | formula | formula |
+| +5V | 5.00 | 5.08 | formula | formula | formula |
+| +5V | 5.00 | 4.71 | formula | formula | formula |
+| +3.3V | 3.30 | 3.34 | formula | formula | formula |
+| +3.3V | 3.30 | 3.10 | formula | formula | formula |
+
+### Required formulas
+
+Assuming the headers are in row 1 and the first reading is in row 2:
+
+**Min_V (D2):**
+
+```excel
+=B2*0.95
+```
+
+**Max_V (E2):**
+
+```excel
+=B2*1.05
+```
+
+**Result (F2):**
+
+```excel
+=IF(AND(C2>=D2,C2<=E2),"PASS","FAIL")
+```
+
+Fill the three formulas down through row 7. Format voltage columns to show at least two decimal places. Keep the formulas in the workbook; do not type the calculated results manually.
+
+### Validation
+
+Your completed sheet must show exactly:
+
+- **3 PASS**
+- **3 FAIL**
+
+The supplied readings are deliberately selected to produce that result using a ±5% tolerance around each nominal rail. If your result count differs, check the formulas and cell references. Do not alter the supplied readings to force a result.
+
+**Task 2 evidence:** `psu_rail_check.xlsx`.
+
+---
+
+## Task 3 — Search the System event log for hardware-related events
+
+Investigate the last 30 days of System events on your own PC. This is a read-only query. Do not clear or modify any event log.
+
+### Windows
+
+Run this PowerShell command:
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name
+```
+
+Save the command and its actual output in **`hardware_event_hunt.txt`**. You can capture it with:
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name | Out-File -FilePath .\hardware_event_hunt.txt -Encoding utf8
+```
+
+If no matching events are returned, add the exact note **`Zero events found`** under the command in the file. Do not interpret an empty result as proof that every hardware component is healthy.
+
+### Linux alternative
+
+Run:
+
+```bash
+journalctl -k --since "30 days ago" | grep -Ei 'i/o error|mce|hardware error'
+```
+
+Save the command and its actual output in `hardware_event_hunt.txt`. If no matching lines are returned, add **`Zero events found`** under the command. This is a kernel-log search and is not identical to the Windows provider-filtered query.
+
+### Interpretation notes
+
+- **Kernel-Power event ID 41** indicates that Windows detected the previous shutdown was not clean. It does not, by itself, identify the cause.
+- **WHEA-Logger** events can report hardware errors; investigate the event details and hardware context before drawing a conclusion.
+- **Disk** events may indicate storage or I/O problems; check the event details and correlate them with drive diagnostics.
+- A provider/event count is a lead for investigation, not proof that a specific component must be replaced.
+
+**Task 3 evidence:** `hardware_event_hunt.txt`.
+
+---
+
+## Task 4 — Create the fault register and package the evidence
+
+Create **`sanjeevani_fault_register.csv`** with these exact columns:
+
+```csv
+Ticket_ID,Symptom,First_Tool,Command_Run,Evidence_File,Verdict
+```
+
+Add one row for each fictional support ticket:
+
+| Ticket_ID | Symptom | First_Tool | Evidence_File |
+|---|---|---|---|
+| T1 | Random restarts under load | Windows Event Viewer / System log (or Linux kernel log) | `hardware_event_hunt.txt` |
+| T2 | Slow terminal with disk at 100 percent | Performance Monitor counters (or Linux vmstat) | `perf_load.csv` (or `perf_load.txt`) |
+| T3 | No display on power-on | POST indicators / monitor and cable checks | LAB ONLY |
+
+### Register requirements
+
+**T1 — Random restarts under load**
+
+- Use `hardware_event_hunt.txt` as the evidence source.
+- In the Verdict field, quote one real line from that file.
+- If no matching events were found, write **`No fault found`** and quote the actual `Zero events found` line.
+- If an event is present, describe it accurately. Do not claim that Kernel-Power 41 proves a PSU fault.
+
+**T2 — Slow terminal with disk at 100 percent**
+
+- Use `perf_load.csv` (or `perf_load.txt` on Linux) as the evidence source.
+- In the Verdict field, quote one actual data line from the evidence file and explain what it indicates.
+- If your PC does not show high disk activity or another relevant fault, write **`No fault found`** and quote a real evidence line. Do not fabricate a 100% reading.
+
+**T3 — No display on power-on**
+
+- This is a fictional ticket for a lab scenario; do not create a real no-display fault on your PC.
+- Set `Command_Run` to exactly **`LAB ONLY`**.
+- In the Verdict, list safe first checks such as monitor power/input, display cable and documented POST indicators. Do not open or probe powered equipment.
+
+Use CSV quoting correctly for any verdict containing commas or quotation marks. The evidence quotation must be copied from the actual file, not invented.
+
+### ZIP submission
+
+When all applicable evidence files and the register are ready:
+
+1. Review each file and remove personal identifiers or sensitive information.
+2. Confirm the fault register points to files that actually exist.
+3. Confirm the T1 and T2 quotations exactly match the evidence files.
+4. Compress the session folder into **`sanjeevani_s2.zip`**.
+5. Open the ZIP and confirm that it contains the expected files.
+
+**Task 4 evidence:** `sanjeevani_fault_register.csv` and `sanjeevani_s2.zip`.
+
+---
+
+## Safety, privacy and accuracy rules
+
+- Do not open a live or unplugged PSU; do not attempt internal PSU repair.
+- Do not use a multimeter on your PC, PSU, motherboard, wall outlet or adapter for this assignment. Task 2 uses only the supplied fictional readings.
+- Do not install or run stress-test tools. The video and browser tabs are ordinary-use activity only.
+- Do not clear, edit or delete Windows Event Logs or Linux journal entries.
+- Do not invent performance readings, event counts, faults, screenshots or evidence quotations.
+- If a command or counter is unavailable, preserve the actual error and explain the limitation.
+- Redact usernames, computer names, serial numbers, IP addresses and other personal identifiers before sharing logs.
+- A log with no matching events means only that this query found no matching entries in the selected period; it does not certify that the PC is fault-free.
+
+## Final submission checklist
+
+- [ ] Created the `sanjeevani_s2` folder.
+- [ ] Captured the 60-sample idle log.
+- [ ] Captured the 60-sample normal-use log without stress-testing.
+- [ ] Built `psu_rail_check.xlsx` with formulas for Min_V, Max_V and Result.
+- [ ] Verified exactly three PASS and three FAIL in the spreadsheet.
+- [ ] Saved the genuine 30-day event search output in `hardware_event_hunt.txt`.
+- [ ] Created `sanjeevani_fault_register.csv` with all three tickets.
+- [ ] Quoted real evidence lines in T1 and T2 verdicts.
+- [ ] Marked T3 as LAB ONLY and did not create a real hardware fault.
+- [ ] Redacted personal information.
+- [ ] Created and checked `sanjeevani_s2.zip`.
+
+## Completion record
+
+**Status:** Not started  
+**Date completed:** _Add only after the evidence has been collected and reviewed._  
+**Evidence review:** _Mark complete only after checking the files, formulas, quotations and ZIP._
+
+Adding this assignment to the study guide does not mean the practical work has been completed.
