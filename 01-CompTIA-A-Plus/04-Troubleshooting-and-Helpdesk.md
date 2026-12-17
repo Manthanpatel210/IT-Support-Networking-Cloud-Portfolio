@@ -1365,3 +1365,269 @@ Reason: [Explain the evidence supporting the action]
 **Evidence review:** _Mark complete only after checking all four files, the real quotations and the ZIP._
 
 Adding this assignment to the study guide does not mean the practical work has been completed.
+
+---
+
+# Day 5 — Case Study Practical: Multi-Issue Hardware Support
+
+**CompTIA A+ section:** Troubleshooting and Helpdesk  
+**Topic:** Multi-ticket triage, shift handover, SLA tracking and shutdown-event evidence  
+**Practical:** 1 hour  
+**Assignment status:** Not started  
+**Scenario:** You are supporting the fictional Gandhinagar BPO **NightOwl Connect**. Build a ticket workbook for a six-ticket incident queue and prepare a handover from Shift B to Shift C.
+
+## Submission files
+
+Create a folder named `nightowl_s5`:
+
+~~~text
+nightowl_s5/
+├── nightowl_tickets.xlsx
+├── evidence_NO-102.txt
+├── shift_handover_B_to_C.txt
+└── nightowl_s5.zip
+~~~
+
+Use fictional ticket details and timestamps in the workbook. The event evidence in `evidence_NO-102.txt` must come from your own PC. Do not invent system events.
+
+## Task 1 — Build the ticket and SLA workbook
+
+Create **`nightowl_tickets.xlsx`** with two sheets: **Tickets** and **SLA**.
+
+### SLA sheet
+
+Create this table in cells A1:B4:
+
+| Priority | SLA_Hours |
+|---|---:|
+| P1 | 2 |
+| P2 | 8 |
+| P3 | 24 |
+
+### Tickets sheet
+
+Create these columns in row 1:
+
+| Ticket_ID | Shift | Symptom | Priority | Logged_At | SLA_Due | Resolved_At |
+|---|---|---|---|---|---|---|
+
+Enter exactly six ticket IDs and the corresponding symptoms:
+
+| Ticket_ID | Symptom |
+|---|---|
+| NO-101 | No display on power-on |
+| NO-102 | Random restarts |
+| NO-103 | Clicking sound from drive |
+| NO-104 | Three beeps and no boot |
+| NO-105 | Dead USB ports |
+| NO-106 | Disk at 100 percent |
+
+Requirements:
+
+1. Distribute the six tickets across shifts **A, B and C**. Use at least one ticket per shift.
+2. Assign a priority of P1, P2 or P3 to every ticket. Use at least **one P1, two P2 and one P3**.
+3. Enter a valid date and time in every `Logged_At` cell.
+4. Calculate `SLA_Due` with a formula that looks up the priority's SLA hours from the SLA sheet. In F2, use:
+
+~~~excel
+=E2+INDEX(SLA!$B$2:$B$4,MATCH(D2,SLA!$A$2:$A$4,0))/24
+~~~
+
+5. Fill the formula down through F7. Format Logged_At, SLA_Due and Resolved_At as date/time values.
+6. Leave Resolved_At blank for now; you will complete exactly four tickets in Task 3.
+
+Use sensible fictional timestamps and keep the workbook's date/time values consistent. Do not type the SLA due time manually.
+
+**Task 1 evidence:** `nightowl_tickets.xlsx` with the Tickets and SLA sheets.
+
+## Task 2 — Collect read-only restart evidence for NO-102
+
+Use your own PC to collect available System event evidence for the random-restart investigation. The real PC evidence is a learning sample for the fictional ticket; do not claim that your PC is the BPO terminal.
+
+### Windows
+
+Open PowerShell and run:
+
+~~~powershell
+Get-WinEvent -FilterHashtable @{LogName='System';Id=41,1074,6008;StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object Id | Select-Object Count,Name
+~~~
+
+Save the command and its actual output in **`evidence_NO-102.txt`**.
+
+Then add a final line in this format, using the counts actually returned:
+
+~~~text
+Planned: n / Unexpected: n
+~~~
+
+For this assignment:
+- **Planned** = count of event ID **1074**.
+- **Unexpected** = count of event ID **41** plus count of event ID **6008**.
+- If an event ID is absent from the grouped output, use zero for its count.
+- Do not interpret event ID 41 or 6008 as proof of a specific hardware fault. They indicate an unexpected shutdown/restart condition, not its root cause.
+
+Suggested evidence-file structure:
+
+~~~text
+Ticket reference: NO-102 — Random restarts
+Device used for evidence: [Your own PC; redact its identifying name]
+Date collected: [Date]
+
+Command:
+[Paste the exact command]
+
+Actual output:
+[Paste the actual output]
+
+Planned: [1074 count] / Unexpected: [41 count + 6008 count]
+~~~
+
+### Linux alternative
+
+Run:
+
+~~~bash
+last -x shutdown reboot
+~~~
+
+Save the actual output in `evidence_NO-102.txt`. Add a note that this is the Linux shutdown/reboot history and does not provide the same Windows event-ID breakdown. Do not invent Planned or Unexpected counts if the available output cannot reliably distinguish them; state **Not directly comparable from this command**.
+
+**Task 2 evidence:** `evidence_NO-102.txt`.
+
+## Task 3 — Create a formula-driven Summary and SLA breach scenario
+
+Add a third sheet named **Summary** to `nightowl_tickets.xlsx`.
+
+### A. Ticket count
+
+Create a formula that counts the six ticket IDs in the Tickets sheet:
+
+~~~excel
+=COUNTA(Tickets!A2:A7)
+~~~
+
+The result must be **6**.
+
+### B. Tickets per shift
+
+Create a small summary table for shifts A, B and C. Use `COUNTIF` formulas referencing the Shift column in Tickets. Example for Shift A, where the shift label is in A2:
+
+~~~excel
+=COUNTIF(Tickets!$B$2:$B$7,A2)
+~~~
+
+Copy the formula for shifts B and C. The three shift counts must add up to six.
+
+### C. Tickets per priority
+
+Create a summary table for P1, P2 and P3. Use `COUNTIF` formulas referencing the Priority column in Tickets. Example, where the priority label is in D2:
+
+~~~excel
+=COUNTIF(Tickets!$D$2:$D$7,D2)
+~~~
+
+The results must reflect your six ticket records and satisfy the minimum priority mix from Task 1.
+
+### D. SLA breaches
+
+Count tickets that have a Resolved_At time later than their SLA_Due time, excluding unresolved tickets. Use:
+
+~~~excel
+=SUMPRODUCT(--(Tickets!G2:G7<>""),--(Tickets!G2:G7>Tickets!F2:F7))
+~~~
+
+Set fictional Resolved_At timestamps for **exactly four** of the six tickets. Keep the other two Resolved_At cells genuinely blank.
+
+Choose the four resolution timestamps so that:
+- Exactly **two** resolved tickets breach their SLA.
+- Exactly **one** of those two breaches is a P1 ticket.
+- The other two resolved tickets are completed on or before their SLA_Due time.
+- The two unresolved tickets have no Resolved_At value.
+
+The Summary sheet must calculate the result using formulas. Do not type totals or breach counts by hand. Verify that the Summary displays **6 tickets** and **2 SLA breaches**.
+
+**Task 3 evidence:** Updated `nightowl_tickets.xlsx` with formula-driven Summary sheet.
+
+## Task 4 — Prepare the Shift B to Shift C handover
+
+Create **`shift_handover_B_to_C.txt`**.
+
+Identify the two tickets whose Resolved_At cells are blank. List **exactly those two tickets**—no more and no fewer.
+
+For each unresolved ticket, copy these values exactly from the Tickets sheet:
+- Ticket_ID
+- Priority
+- SLA_Due
+
+Add one next diagnostic step for each ticket, selected from the tools or diagnostic methods covered in this module. Make the next step specific to that ticket's reported symptom and safe to perform.
+
+Suggested structure:
+
+~~~text
+NightOwl Connect — Shift B to Shift C Handover
+
+Unresolved Ticket 1
+Ticket_ID: [Copy from Tickets]
+Priority: [Copy from Tickets]
+SLA_Due: [Copy exact date/time from Tickets]
+Next_Diagnostic: [One safe, relevant next diagnostic]
+
+Unresolved Ticket 2
+Ticket_ID: [Copy from Tickets]
+Priority: [Copy from Tickets]
+SLA_Due: [Copy exact date/time from Tickets]
+Next_Diagnostic: [One safe, relevant next diagnostic]
+~~~
+
+Before saving, cross-check the handover against the workbook:
+- Both listed tickets must have blank Resolved_At cells.
+- No resolved ticket may appear in the handover.
+- No unresolved ticket may be omitted.
+- Ticket IDs, priorities and SLA due times must match the sheet exactly.
+
+### ZIP submission
+
+Include exactly these three deliverables in **`nightowl_s5.zip`**:
+1. `nightowl_tickets.xlsx`
+2. `evidence_NO-102.txt`
+3. `shift_handover_B_to_C.txt`
+
+Open the ZIP after creating it and verify that all three files are present.
+
+**Task 4 evidence:** `shift_handover_B_to_C.txt` and `nightowl_s5.zip`.
+
+## Accuracy and safety rules
+
+- Use fictional ticket details and timestamps, but use genuine diagnostic output from your own PC.
+- All commands in this assignment are read-only. Do not change system settings or attempt repairs.
+- Do not create artificial restarts or deliberately trigger hardware faults.
+- Do not treat Windows event IDs 41 or 6008 as proof of a specific failed component.
+- Do not count missing event IDs as errors; use zero when no matching event is present.
+- Keep exactly four Resolved_At cells populated and exactly two blank.
+- Use formulas for SLA due times, shift totals, priority totals, ticket count and SLA breaches. Do not type calculated totals manually.
+- The handover must contain exactly the two unresolved tickets and match the workbook.
+
+## Final submission checklist
+
+- [ ] Created `nightowl_tickets.xlsx` with Tickets and SLA sheets.
+- [ ] Added NO-101 through NO-106 with all six required symptoms.
+- [ ] Distributed tickets across shifts A, B and C.
+- [ ] Applied the required minimum priority mix.
+- [ ] Calculated SLA_Due using the SLA lookup formula.
+- [ ] Collected actual restart evidence in `evidence_NO-102.txt`.
+- [ ] Added the Planned/Unexpected line using the defined event counts, or documented the Linux limitation.
+- [ ] Added the Summary sheet with formulas only.
+- [ ] Filled Resolved_At for exactly four tickets.
+- [ ] Verified exactly two SLA breaches, including one P1 breach.
+- [ ] Verified Summary shows 6 tickets and 2 breaches.
+- [ ] Listed exactly the two unresolved tickets in the handover.
+- [ ] Checked the handover values against the workbook.
+- [ ] Created and checked `nightowl_s5.zip`.
+
+## Completion record
+
+**Status:** Not started  
+**Date completed:** _Add only after the workbook, evidence and handover have been completed and reviewed._  
+**Evidence review:** _Mark complete only after checking the formulas, counts, two unresolved tickets and ZIP contents._
+
+Adding this assignment to the study guide does not mean the practical work has been completed.
